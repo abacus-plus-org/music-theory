@@ -3,6 +3,7 @@
  "skills": [
   {
    "id": "letters.sing-alphabet",
+   "name": "Alphabet song",
    "can": "Sing most of the alphabet song",
    "about": 2.5,
    "needs": [],
@@ -13,6 +14,7 @@
   },
   {
    "id": "letters.match-shapes",
+   "name": "Match letters",
    "can": "Match a letter to the same letter",
    "about": 3,
    "needs": [
@@ -21,6 +23,7 @@
   },
   {
    "id": "letters.name-a-g",
+   "name": "Name A to G",
    "can": "Name the letters A to G in any order",
    "about": 4,
    "needs": [
@@ -29,6 +32,7 @@
   },
   {
    "id": "letters.order-a-g",
+   "name": "Order A to G",
    "can": "Put the letters A to G in order",
    "about": 4.5,
    "needs": [

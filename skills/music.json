@@ -3,16 +3,14 @@
  "skills": [
   {
    "id": "music.move-to-music",
+   "name": "Move to music",
    "can": "Move when music plays",
    "about": 1.5,
-   "needs": [],
-   "helps": [
-    "music.stop-go",
-    "music.steady-beat"
-   ]
+   "needs": []
   },
   {
    "id": "music.stop-go",
+   "name": "Stop and go",
    "can": "Stop when the music stops",
    "about": 2,
    "needs": [
@@ -21,12 +19,14 @@
   },
   {
    "id": "music.loud-quiet",
+   "name": "Loud and quiet",
    "can": "Play loud and quiet on purpose",
    "about": 2,
    "needs": []
   },
   {
    "id": "music.fast-slow",
+   "name": "Fast and slow",
    "can": "Move fast and slow on purpose",
    "about": 2.5,
    "needs": [
@@ -38,24 +38,21 @@
   },
   {
    "id": "music.one-finger",
+   "name": "One finger, one key",
    "can": "Press one piano key at a time with one finger",
    "about": 3,
-   "needs": [],
-   "helps": [
-    "music.find-c"
-   ]
+   "needs": []
   },
   {
    "id": "music.high-low",
+   "name": "High and low",
    "can": "Say which sound is high and which is low",
    "about": 3.5,
-   "needs": [],
-   "helps": [
-    "music.up-down-staff"
-   ]
+   "needs": []
   },
   {
    "id": "music.copy-rhythm",
+   "name": "Copy a rhythm",
    "can": "Clap back a short rhythm",
    "about": 3.5,
    "needs": [
@@ -67,6 +64,7 @@
   },
   {
    "id": "music.steady-beat",
+   "name": "Steady beat",
    "can": "Clap eight steady beats",
    "about": 4,
    "needs": [
@@ -78,6 +76,7 @@
   },
   {
    "id": "music.count-beats-4",
+   "name": "Count 4 beats",
    "can": "Count 1, 2, 3, 4 over and over with a beat",
    "about": 4.5,
    "needs": [
@@ -87,6 +86,7 @@
   },
   {
    "id": "music.black-key-groups",
+   "name": "Black key groups",
    "can": "Find the groups of two and three black keys",
    "about": 4,
    "needs": [
@@ -96,6 +96,7 @@
   },
   {
    "id": "music.find-c",
+   "name": "Find every C",
    "can": "Find every C",
    "about": 4.5,
    "needs": [
@@ -105,6 +106,7 @@
   },
   {
    "id": "music.name-white-keys",
+   "name": "Name white keys",
    "can": "Find any white key by its letter",
    "about": 5,
    "needs": [
@@ -114,6 +116,7 @@
   },
   {
    "id": "music.up-down-staff",
+   "name": "Up or down",
    "can": "Say whether notes go up or down on the staff",
    "about": 5,
    "needs": [
@@ -122,12 +125,14 @@
   },
   {
    "id": "music.line-space",
+   "name": "Line or space",
    "can": "Say whether a note is on a line or in a space",
    "about": 5,
    "needs": []
   },
   {
    "id": "music.read-c-g",
+   "name": "Read C to G",
    "can": "Read and play middle C to G",
    "about": 5.5,
    "needs": [
@@ -138,6 +143,7 @@
   },
   {
    "id": "music.long-short-notes",
+   "name": "Long, short notes",
    "can": "Play one-beat and two-beat notes",
    "about": 5.5,
    "needs": [
@@ -149,13 +155,11 @@
   },
   {
    "id": "music.fill-four-beats",
+   "name": "Fill 4 beats",
    "can": "Make four beats from long and short notes",
    "about": 6,
    "needs": [
     "music.long-short-notes",
-    "math.add-to-5"
-   ],
-   "helps": [
     "math.add-to-5"
    ]
   }

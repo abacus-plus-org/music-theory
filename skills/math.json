@@ -3,18 +3,21 @@
  "skills": [
   {
    "id": "math.give-one-or-two",
+   "name": "One or two",
    "can": "Hand over one thing or two when asked",
    "about": 2,
    "needs": []
   },
   {
    "id": "math.say-to-5",
+   "name": "Say 1 to 5",
    "can": "Say the numbers 1 to 5 in order",
    "about": 2.5,
    "needs": []
   },
   {
    "id": "math.more-fewer",
+   "name": "Which has more",
    "can": "Point to the group that has more",
    "about": 3,
    "needs": [],
@@ -24,6 +27,7 @@
   },
   {
    "id": "math.count-things-5",
+   "name": "Count 5 things",
    "can": "Count up to five things, touching each once",
    "about": 3.5,
    "needs": [
@@ -35,6 +39,7 @@
   },
   {
    "id": "math.add-to-5",
+   "name": "Add up to 5",
    "can": "Put two small groups together and say how many",
    "about": 5,
    "needs": [
@@ -43,6 +48,7 @@
   },
   {
    "id": "math.two-equal-parts",
+   "name": "Share equally",
    "can": "Share something into two equal parts",
    "about": 5,
    "needs": [

@@ -1,41 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Skill map</title>
-<style>
-body{margin:0 auto;max-width:1100px;padding:24px 16px 60px;font:16px/1.45 system-ui,"Segoe UI",sans-serif;color:#191c22;background:#fff}
-h1{margin:0;font-size:1.7rem}h2{font-size:1.15rem;margin:28px 0 10px}p{margin:6px 0;max-width:62ch}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{border:1px solid #d5dae1;border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
-.card small,.meta{color:#5c6470;font-size:14px}.card b{line-height:1.3}
-button{font:inherit;min-height:42px;padding:6px 14px;border-radius:8px;border:1px solid #2446c8;background:#2446c8;color:#fff;cursor:pointer;justify-self:start}
-button.quiet{background:none;color:#191c22;border-color:#d5dae1}
-.known{display:flex;flex-wrap:wrap;gap:8px}.known button{background:#e4f3e9;border-color:#e4f3e9;color:#135c2f}
-li{margin:4px 0}:focus-visible{outline:2px solid #2446c8;outline-offset:2px}
-</style></head><body>
-<h1>Skill map</h1>
-<p>Mark what a child can do and see what opens. Ages are rough starting points, not deadlines.</p>
-<h2 id="count" tabindex="-1"></h2><div class="cards" id="next"></div>
-<h2>Can do</h2><div class="known" id="known"></div>
-<h2>Not open yet</h2><ul id="later"></ul>
-<button class="quiet" id="reset">Start over</button>
-<script type="module">
-import { SUBJECTS, next } from "./path.js";
-import { el } from "../ui/dom.js";
-const get = (n) => fetch(n + ".json").then((r) => r.json());
-const skills = (await Promise.all(SUBJECTS.map(get))).flatMap((x) => x.skills), { activities } = await get("activities");
-const name = (id) => skills.find((s) => s.id === id).can, KEY = "skill-map.try";
-let known = new Set(); try { known = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
-const set = (id, yes) => { yes ? known.add(id) : known.delete(id); try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch {} draw(); };
-function draw() {
-  const open = next(skills, known), openIds = new Set(open.map((s) => s.id));
-  count.textContent = open.length ? `Ready for now: ${open.length}` : "Everything here is done";
-  document.getElementById("next").replaceChildren(...open.map((s) => {
-    const a = activities.find((x) => x.skill === s.id && x.kind === "together"), help = skills.filter((x) => known.has(x.id) && x.helps?.includes(s.id));
-    return el("div", { class: "card" }, el("small", {}, `${s.id.split(".")[0]}, from about ${s.about}`), el("b", {}, s.can), el("span", {}, a.do), el("small", {}, `Look for: ${a.look_for}`), help.length ? el("small", {}, `Easier because they can: ${help.map((x) => x.can.toLowerCase()).join("; ")}`) : null, el("button", { type: "button", onclick: () => set(s.id, true) }, "They can do this"));
-  }));
-  document.getElementById("known").replaceChildren(...[...known].filter((id) => skills.some((s) => s.id === id)).map((id) => el("button", { type: "button", title: "Tap to undo", onclick: () => set(id, false) }, name(id))));
-  later.replaceChildren(...skills.filter((s) => !known.has(s.id) && !openIds.has(s.id)).sort((a, b) => a.about - b.about).map((s) => el("li", {}, s.can, el("span", { class: "meta" }, `, after: ${s.needs.filter((n) => !known.has(n)).map((n) => name(n).toLowerCase()).join("; ")}`))));
-}
-const count = document.getElementById("count"), later = document.getElementById("later");
-document.getElementById("reset").onclick = () => { known.clear(); try { localStorage.removeItem(KEY); } catch {} draw(); };
-draw();
-</script></body></html>
+<link rel="stylesheet" href="map.css"></head><body>
+<header><h1>Skill map</h1><p class="key"><span class="k known">Can do</span><span class="k ready">Ready now</span><span class="k later">Later</span></p>
+<label><input type="checkbox" id="helps"> Show “helps” links</label></header>
+<div id="scroll"><div id="map"></div></div>
+<aside id="panel" aria-live="polite"></aside>
+<script type="module" src="map.js"></script></body></html>

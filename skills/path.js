@@ -12,12 +12,29 @@ export function next(skills, known) {
     .sort((a, b) => a.about - b.about || helped(b) - helped(a) || opens(b) - opens(a));
 }
 
+// Everything still to learn on the way to one skill, in an order that works.
+export function pathTo(skills, id, known = new Set()) {
+  const out = [], seen = new Set();
+  const visit = (i) => {
+    if (seen.has(i) || known.has(i)) return;
+    seen.add(i);
+    const s = skills.find((x) => x.id === i);
+    s.needs.forEach(visit);
+    out.push(s);
+  };
+  visit(id);
+  return out;
+}
+
 export function problems(skills, activities) {
   const out = [], ids = new Map();
   for (const s of skills) { if (ids.has(s.id)) out.push(`${s.id} appears twice`); ids.set(s.id, s); }
   for (const s of skills) {
+    if (!s.name || !s.can) out.push(`${s.id} needs a short name and a "can" sentence`);
     for (const id of [...s.needs, ...(s.helps || [])]) if (!ids.has(id)) out.push(`${s.id} links to ${id}, which doesn't exist`);
     for (const id of s.needs) if (ids.get(id)?.about > s.about) out.push(`${s.id} is marked younger than ${id}, which it needs`);
+    for (const id of s.helps || []) if (ids.has(id) && pathTo(skills, id).includes(s)) out.push(`${s.id} helps ${id}, but is already needed for it`);
+    for (const id of s.helps || []) if (ids.has(id) && pathTo(skills, s.id).some((x) => x.id === id)) out.push(`${s.id} helps ${id}, but can only come after it`);
     if (!activities.some((a) => a.skill === s.id)) out.push(`${s.id} has no activity`);
   }
   for (const a of activities) if (!ids.has(a.skill)) out.push(`An activity points to ${a.skill}, which doesn't exist`);
