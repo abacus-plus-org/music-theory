@@ -44,6 +44,10 @@ Add one entry to `exercises/index.js`. It lists its levels and returns a questio
 | `ui/` | Staff, keys, sound, and the `<music-exercise>` element | all of the above |
 | `app.js`, `index.html` | The standalone app: a menu above one element | `ui/`, `exercises/` |
 
+## Skill map
+
+`skills/` holds 114 skills from toddler to 5th grade, one JSON file per subject, and a page that shows any skill's chain: what it takes, or what it opens. Each skill lists only what must come directly before it in `needs`; the page works out the rest. `node skills/check.mjs` catches loops, broken links and links that are already implied. `standard` names the Common Core standard a skill lines up with. The links are our own draft and need a teacher's review.
+
 ## Tests
 
 `npm test` checks the theory and that every exercise at every level can be answered (Node 20+). `npm run test:browser` plays them all with a simulated keyboard (needs Playwright). [docs/coverage.md](docs/coverage.md) tracks topics.

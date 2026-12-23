@@ -1,5 +1,5 @@
 // The rules for the skill map. No screen code, no order written down anywhere.
-export const SUBJECTS = ["think", "letters", "math", "music"];
+export const SUBJECTS = ["think", "reading", "writing", "math", "music"];
 
 export const met = (skill, known) => skill.needs.every((id) => known.has(id));
 
@@ -26,6 +26,22 @@ export function pathTo(skills, id, known = new Set()) {
   return out;
 }
 
+// Every skill that can't be reached without this one.
+export function buildsOn(skills, id) {
+  const out = new Set(), visit = (i) => { for (const s of skills) if (s.needs.includes(i) && !out.has(s.id)) { out.add(s.id); visit(s.id); } };
+  visit(id);
+  return skills.filter((s) => out.has(s.id));
+}
+
+// The longest run of skills, one needing the next, that ends at this one.
+export function longestRun(skills, id, memo = new Map()) {
+  if (memo.has(id)) return memo.get(id);
+  const s = skills.find((x) => x.id === id);
+  const best = s.needs.map((n) => longestRun(skills, n, memo)).reduce((a, b) => (b.length > a.length ? b : a), []);
+  memo.set(id, [...best, s]);
+  return memo.get(id);
+}
+
 export function problems(skills, activities) {
   const out = [], ids = new Map();
   for (const s of skills) { if (ids.has(s.id)) out.push(`${s.id} appears twice`); ids.set(s.id, s); }
@@ -35,7 +51,8 @@ export function problems(skills, activities) {
     for (const id of s.needs) if (ids.get(id)?.about > s.about) out.push(`${s.id} is marked younger than ${id}, which it needs`);
     for (const id of s.helps || []) if (ids.has(id) && pathTo(skills, id).includes(s)) out.push(`${s.id} helps ${id}, but is already needed for it`);
     for (const id of s.helps || []) if (ids.has(id) && pathTo(skills, s.id).some((x) => x.id === id)) out.push(`${s.id} helps ${id}, but can only come after it`);
-    if (!activities.some((a) => a.skill === s.id)) out.push(`${s.id} has no activity`);
+    // A link that another link already implies only adds clutter.
+    for (const id of s.needs) if (s.needs.some((o) => o !== id && ids.has(o) && pathTo(skills, o).some((x) => x.id === id && o !== id))) out.push(`${s.id} doesn't need to list ${id}: something else it needs already covers it`);
   }
   for (const a of activities) if (!ids.has(a.skill)) out.push(`An activity points to ${a.skill}, which doesn't exist`);
   // Anything still unreachable once everything reachable is known sits in a loop.

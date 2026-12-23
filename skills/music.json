@@ -162,6 +162,91 @@
     "music.long-short-notes",
     "math.add-to-5"
    ]
+  },
+  {
+   "id": "music.eighth-notes",
+   "name": "Half-beat notes",
+   "can": "Play notes that split a beat in two",
+   "about": 7,
+   "needs": [
+    "music.long-short-notes"
+   ]
+  },
+  {
+   "id": "music.read-treble",
+   "name": "Read the treble staff",
+   "can": "Read and play every note on the treble staff",
+   "about": 7,
+   "needs": [
+    "music.read-c-g"
+   ]
+  },
+  {
+   "id": "music.sharps-flats",
+   "name": "Sharps and flats",
+   "can": "Find and play any sharp or flat",
+   "about": 7.5,
+   "needs": [
+    "music.name-white-keys"
+   ]
+  },
+  {
+   "id": "music.play-rhythm",
+   "name": "Read a melody",
+   "can": "Play a short melody with the right notes and rhythm",
+   "about": 7.5,
+   "needs": [
+    "music.read-treble",
+    "music.eighth-notes",
+    "music.fill-four-beats"
+   ]
+  },
+  {
+   "id": "music.time-signature",
+   "name": "Time signatures",
+   "can": "Say how many beats fill a measure in 3/4 and 4/4",
+   "about": 8,
+   "needs": [
+    "music.fill-four-beats"
+   ]
+  },
+  {
+   "id": "music.major-scale",
+   "name": "Major scales",
+   "can": "Build a major scale from whole and half steps",
+   "about": 8.5,
+   "needs": [
+    "music.sharps-flats",
+    "music.read-treble"
+   ]
+  },
+  {
+   "id": "music.sixteenth-notes",
+   "name": "Quarter-beat notes",
+   "can": "Read notes that split a beat into four",
+   "about": 8.5,
+   "needs": [
+    "music.eighth-notes",
+    "math.fraction-meaning"
+   ]
+  },
+  {
+   "id": "music.intervals",
+   "name": "Intervals",
+   "can": "Name the distance between two notes",
+   "about": 9,
+   "needs": [
+    "music.major-scale"
+   ]
+  },
+  {
+   "id": "music.chords",
+   "name": "Chords",
+   "can": "Build major and minor chords",
+   "about": 9.5,
+   "needs": [
+    "music.intervals"
+   ]
   }
  ]
 }

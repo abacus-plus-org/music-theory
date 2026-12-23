@@ -205,6 +205,66 @@
    "kind": "together",
    "do": "Hand over note cards worth one and two. Ask for exactly four beats.",
    "look_for": "Finds two different ways."
+  },
+  {
+   "skill": "music.read-treble",
+   "kind": "app",
+   "app": "music-theory",
+   "exercise": "read-note",
+   "level": 3,
+   "pass": {
+    "right": 9,
+    "of": 10
+   },
+   "ready": true
+  },
+  {
+   "skill": "music.sharps-flats",
+   "kind": "app",
+   "app": "music-theory",
+   "exercise": "build-note",
+   "level": 3,
+   "pass": {
+    "right": 9,
+    "of": 10
+   },
+   "ready": true
+  },
+  {
+   "skill": "music.major-scale",
+   "kind": "app",
+   "app": "music-theory",
+   "exercise": "build-scale",
+   "level": 2,
+   "pass": {
+    "right": 9,
+    "of": 10
+   },
+   "ready": true
+  },
+  {
+   "skill": "music.intervals",
+   "kind": "app",
+   "app": "music-theory",
+   "exercise": "read-interval",
+   "level": 3,
+   "pass": {
+    "right": 9,
+    "of": 10
+   },
+   "ready": true
+  },
+  {
+   "skill": "music.chords",
+   "kind": "app",
+   "app": "music-theory",
+   "exercise": "build-chord",
+   "level": 3,
+   "pass": {
+    "right": 9,
+    "of": 10
+   },
+   "ready": true
   }
  ]
 }
