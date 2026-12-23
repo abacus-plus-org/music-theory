@@ -1,0 +1,112 @@
+{
+  "id": "treble-staff",
+  "title": "Read the treble staff",
+  "summary": "See a note, find it on your keyboard.",
+  "clef": "treble",
+  "keyboard": { "low": "C4", "high": "G5" },
+  "steps": [
+    {
+      "id": "c4-g4",
+      "title": "Middle C to G",
+      "new": ["C4", "D4", "E4", "F4", "G4"],
+      "keyboard": { "low": "C4", "high": "C5" },
+      "learn": [
+        {
+          "title": "Higher on the page is higher in sound",
+          "text": "Music is written on five lines and the four spaces between them. As notes climb the staff, you move right on the keyboard. Play these three and listen to them rise.",
+          "play": ["C4", "E4", "G4"]
+        },
+        {
+          "title": "The clef points at G",
+          "text": "The treble clef curls around the second line from the bottom. That line is G, the one just above middle C. Use it as a landmark: when you're lost, find G first.",
+          "play": ["G4"]
+        },
+        {
+          "title": "Middle C has its own line",
+          "text": "Middle C sits just below the staff, on a short extra line called a ledger line. It's your second landmark.",
+          "play": ["C4", "G4", "C4"]
+        },
+        {
+          "title": "Fill in the steps",
+          "text": "Go from a line to the next space, or a space to the next line, and you move one letter and one white key. Walk up from C to G.",
+          "play": ["C4", "D4", "E4", "F4", "G4"]
+        }
+      ],
+      "melody": {
+        "title": "Mary Had a Little Lamb",
+        "credit": "Traditional tune, public domain",
+        "tempo": 100,
+        "bars": [
+          "E4 D4 C4 D4", "E4 E4 E4:2", "D4 D4 D4:2", "E4 G4 G4:2",
+          "E4 D4 C4 D4", "E4 E4 E4 E4", "D4 D4 E4 D4", "C4:4"
+        ]
+      }
+    },
+    {
+      "id": "a4-c5",
+      "title": "Up to high C",
+      "new": ["A4", "B4", "C5"],
+      "keyboard": { "low": "C4", "high": "C5" },
+      "learn": [
+        {
+          "title": "Keep climbing from G",
+          "text": "After G the letters start again at A. A is in the space above the G line, and B is on the middle line.",
+          "play": ["G4", "A4", "B4"]
+        },
+        {
+          "title": "A third landmark: C in the third space",
+          "text": "The next C sits in the third space up. It's eight letters above middle C, counting both ends, which is one octave. Play both and hear how alike they sound.",
+          "play": ["C4", "C5"]
+        },
+        {
+          "title": "Down the whole octave",
+          "text": "Every white key from high C to middle C, one step at a time.",
+          "play": ["C5", "B4", "A4", "G4", "F4", "E4", "D4", "C4"]
+        }
+      ],
+      "melody": {
+        "title": "Joy to the World",
+        "credit": "Tune published by Lowell Mason, 1839, public domain",
+        "tempo": 120,
+        "bars": [
+          "C5:2 B4:1.5 A4:0.5", "G4:3 F4", "E4:2 D4:2", "C4:3 G4",
+          "A4:3 A4", "B4:3 B4", "C5:4"
+        ]
+      }
+    },
+    {
+      "id": "d5-g5",
+      "title": "The top of the staff",
+      "new": ["D5", "E5", "F5", "G5"],
+      "keyboard": { "low": "C4", "high": "G5" },
+      "learn": [
+        {
+          "title": "From third-space C to the top line",
+          "text": "D is on the fourth line, E is in the top space, and F is on the top line.",
+          "play": ["C5", "D5", "E5", "F5"]
+        },
+        {
+          "title": "G sits on top",
+          "text": "One more step puts G just above the staff, resting on the top line. It's an octave above the G the clef points at.",
+          "play": ["G4", "G5"]
+        },
+        {
+          "title": "Your landmarks together",
+          "text": "Middle C, clef G, third-space C and top G. From any of these, the note you want is only a few steps away.",
+          "play": ["C4", "G4", "C5", "G5"]
+        }
+      ],
+      "melody": {
+        "title": "Ode to Joy",
+        "credit": "Ludwig van Beethoven, 1824, public domain",
+        "tempo": 120,
+        "bars": [
+          "E5 E5 F5 G5", "G5 F5 E5 D5", "C5 C5 D5 E5", "E5:1.5 D5:0.5 D5:2",
+          "E5 E5 F5 G5", "G5 F5 E5 D5", "C5 C5 D5 E5", "D5:1.5 C5:0.5 C5:2"
+        ]
+      }
+    }
+  ],
+  "check": { "count": 12, "pass": 11 },
+  "review": { "count": 10, "pass": 9 }
+}
