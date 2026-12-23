@@ -26,6 +26,22 @@ export function pathTo(skills, id, known = new Set()) {
   return out;
 }
 
+// The map with only some subjects. A chain that passes through a hidden subject stays joined:
+// the link is kept in `needs`, listed in `via`, and `hidden` names what was skipped.
+export function scope(skills, subjects) {
+  const byId = new Map(skills.map((s) => [s.id, s])), shown = (id) => subjects.has(byId.get(id).subject);
+  const list = skills.filter((s) => shown(s.id)).map((s) => {
+    const needs = new Set(s.needs.filter(shown)), via = new Set(), hidden = new Set();
+    const visit = (id) => { if (shown(id)) { if (!needs.has(id)) via.add(id); } else if (!hidden.has(id)) { hidden.add(id); byId.get(id).needs.forEach(visit); } };
+    s.needs.filter((id) => !shown(id)).forEach(visit);
+    return { ...s, needs: [...needs, ...via], via: [...via], hidden: [...hidden] };
+  });
+  // Joining can repeat what another link already covers.
+  const above = new Map(list.map((s) => [s.id, new Set(pathTo(list, s.id).map((x) => x.id))]));
+  for (const s of list) { s.needs = s.needs.filter((id) => !s.needs.some((o) => o !== id && above.get(o).has(id))); s.via = s.via.filter((id) => s.needs.includes(id)); }
+  return list;
+}
+
 // Every skill that can't be reached without this one.
 export function buildsOn(skills, id) {
   const out = new Set(), visit = (i) => { for (const s of skills) if (s.needs.includes(i) && !out.has(s.id)) { out.add(s.id); visit(s.id); } };

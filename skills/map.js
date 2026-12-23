@@ -1,21 +1,42 @@
-import { SUBJECTS, next, pathTo, buildsOn, longestRun } from "./path.js";
+import { SUBJECTS, next, pathTo, buildsOn, longestRun, scope } from "./path.js";
 import { layered } from "./layout.js";
 import { el, svg } from "../ui/dom.js";
 
 const get = (n) => fetch(n + ".json").then((r) => r.json());
 const files = await Promise.all(SUBJECTS.map(get)), { activities } = await get("activities");
-const skills = files.flatMap((f) => f.skills.map((s) => ({ ...s, subject: f.subject })));
-const byId = new Map(skills.map((s) => [s.id, s]));
+const everything = files.flatMap((f) => f.skills.map((s) => ({ ...s, subject: f.subject })));
+const full = new Map(everything.map((s) => [s.id, s]));
+let skills, byId, runs, weight; // what's showing now, set by choose()
 const $ = (id) => document.getElementById(id);
 const map = $("map"), panel = $("panel"), scroll = $("scroll"), KEY = "skill-map.try";
 let known = new Set(), picked = null, mode = "needs", place = { x: 0, y: 0 };
-try { known = new Set((JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => byId.has(id))); } catch { /* start empty */ }
+try { known = new Set((JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => full.has(id))); } catch { /* start empty */ }
+let active = new Set(SUBJECTS);
+try { const saved = (JSON.parse(localStorage.getItem(KEY + ".subjects")) || []).filter((n) => SUBJECTS.includes(n)); if (saved.length) active = new Set(saved); } catch { /* show all */ }
 
 const BANDS = [["Toddler", 0], ["Preschool", 3], ["Kindergarten", 5], ["1st grade", 6], ["2nd grade", 7], ["3rd grade", 8], ["4th grade", 9], ["5th grade", 10]];
 const bandOf = (s) => BANDS.findLastIndex(([, from]) => s.about >= from);
 const edgesAmong = (list) => { const ids = new Set(list.map((s) => s.id)); return list.flatMap((s) => s.needs.filter((n) => ids.has(n)).map((n) => [n, s.id])); };
-const runs = new Map(), weight = new Map(skills.map((s) => [s.id, buildsOn(skills, s.id).length]));
-skills.forEach((s) => longestRun(skills, s.id, runs));
+const isVia = (a, b) => byId.get(b).via.includes(a);
+const names = (list) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`);
+function choose(subjects) {
+  active = subjects;
+  skills = scope(everything, active);
+  byId = new Map(skills.map((s) => [s.id, s]));
+  runs = new Map();
+  skills.forEach((s) => longestRun(skills, s.id, runs));
+  weight = new Map(skills.map((s) => [s.id, buildsOn(skills, s.id).length]));
+  $("names").replaceChildren(...skills.map((s) => el("option", { value: s.name })));
+  try { localStorage.setItem(KEY + ".subjects", JSON.stringify([...active])); } catch { /* not kept */ }
+}
+function toggle(name) {
+  const now = new Set(active);
+  now.has(name) ? now.delete(name) : now.add(name);
+  if (!now.size) return; // something has to show
+  choose(now);
+  if (picked && !byId.has(picked)) open(null); else { draw(); if (picked) center(); }
+  panel.querySelector(`[data-subject=${name}]`)?.focus({ preventScroll: true });
+}
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const node = (s, x, y, w, h, extra = "") => el("button", {
@@ -30,7 +51,8 @@ function drawAll() {
   const slots = { think: 1, reading: 3, writing: 2, math: 4, music: 3 };
   const lanes = {}, at = new Map(), bands = [];
   let left = 8;
-  for (const name of SUBJECTS) { lanes[name] = { left, width: slots[name] * SX }; left += slots[name] * SX + 10; }
+  const shown = SUBJECTS.filter((n) => active.has(n));
+  for (const name of shown) { lanes[name] = { left, width: slots[name] * SX }; left += slots[name] * SX + 10; }
   let top = HEAD;
   BANDS.forEach(([label], b) => {
     const mine = skills.filter((s) => bandOf(s) === b), full = new Map();
@@ -50,18 +72,18 @@ function drawAll() {
     }
     top += 32 + (deepest + 1) * SY + 6;
   });
-  const lines = edgesAmong(skills).map(([a, b]) => { const p = at.get(a), q = at.get(b), y1 = p.y + H / 2, y2 = q.y - H / 2, d = Math.max(14, (y2 - y1) * 0.5); return { a, b, path: svg("path", { d: `M${p.x} ${y1}C${p.x} ${y1 + d} ${q.x} ${y2 - d} ${q.x} ${y2}` }) }; });
+  const lines = edgesAmong(skills).map(([a, b]) => { const p = at.get(a), q = at.get(b), y1 = p.y + H / 2, y2 = q.y - H / 2, d = Math.max(14, (y2 - y1) * 0.5); return { a, b, path: svg("path", { class: isVia(a, b) ? "via" : "", d: `M${p.x} ${y1}C${p.x} ${y1 + d} ${q.x} ${y2 - d} ${q.x} ${y2}` }) }; });
   map.className = "over";
   map.style.cssText = `width:${left}px;height:${top + 10}px;zoom:${innerWidth > 800 ? Math.max(0.85, Math.min(1.15, (scroll.clientWidth - 4) / left)) : 1}`;
   map.replaceChildren(...bands.map(([label, y]) => el("div", { class: "band", style: `top:${y}px` }, label)),
     svg("svg", { width: left, height: top }, ...lines.map((l) => l.path)),
-    ...SUBJECTS.map((n) => el("div", { class: "lane", style: `left:${lanes[n].left}px;width:${lanes[n].width}px` }, el("h2", {}, n))),
+    ...shown.map((n) => el("div", { class: "lane", style: `left:${lanes[n].left}px;width:${lanes[n].width}px` }, el("h2", {}, n))),
     ...skills.map((s) => { const p = at.get(s.id); return node(s, p.x, p.y, W, H); }));
   // Pointing at a skill previews its whole chain.
   const show = (id) => {
     const lit = id && new Set([...pathTo(skills, id).map((s) => s.id), ...buildsOn(skills, id).map((s) => s.id)]);
     const up = id && new Set(pathTo(skills, id).map((s) => s.id)), down = id && new Set([id, ...buildsOn(skills, id).map((s) => s.id)]);
-    for (const l of lines) l.path.setAttribute("class", id && ((up.has(l.a) && up.has(l.b)) || (down.has(l.a) && down.has(l.b))) ? "lit" : "");
+    for (const l of lines) l.path.setAttribute("class", id && ((up.has(l.a) && up.has(l.b)) || (down.has(l.a) && down.has(l.b))) ? `lit ${isVia(l.a, l.b) ? "via" : ""}` : isVia(l.a, l.b) ? "via" : "");
     for (const n of map.querySelectorAll(".node")) n.classList.toggle("faint", !!id && !lit.has(n.dataset.id));
   };
   map.onpointerover = (e) => { if (e.pointerType === "mouse") show(e.target.closest(".node")?.dataset.id); };
@@ -85,18 +107,19 @@ function drawChain() {
   map.className = "";
   const fit = Math.max(0.66, Math.min(1, (scroll.clientWidth - 8) / g.width));
   map.style.cssText = `width:${g.width}px;height:${g.height}px;zoom:${fit}`;
-  const lines = g.lines.map(({ from, to, d }) => svg("path", { d, class: step.has(`${from}>${to}`) ? "run" : "" })).sort((a, b) => a.getAttribute("class").length - b.getAttribute("class").length);
+  const lines = g.lines.map(({ from, to, d }) => svg("path", { d, class: `${isVia(from, to) ? "via " : ""}${step.has(`${from}>${to}`) ? "run" : ""}` })).sort((a, b) => a.classList.contains("run") - b.classList.contains("run"));
   map.replaceChildren(svg("svg", { width: g.width, height: g.height }, ...lines),
     ...list.map((s) => { const p = g.at.get(s.id); return node(s, p.x, p.y, W, H, s.id === picked ? "picked" : ""); }));
 }
 
 /* ---------- words ---------- */
 const link = (s, note) => el("li", {}, el("button", { type: "button", class: "link", onclick: () => open(s.id) }, s.name), note ? el("span", { class: "dim" }, ` ${note}`) : null);
-const key = () => el("div", { class: "key" }, ...SUBJECTS.map((s) => el("span", { class: s }, s)), el("span", { style: "background:var(--good);color:#fff" }, "Can do"));
+const key = () => el("div", { class: "key", role: "group", "aria-label": "Subjects to show" }, ...SUBJECTS.map((n) => el("button", { type: "button", class: active.has(n) ? n : "off", "data-subject": n, "aria-pressed": String(active.has(n)), onclick: () => toggle(n) }, n)));
 function wordsAll() {
   const heavy = [...skills].sort((a, b) => weight.get(b.id) - weight.get(a.id)).slice(0, 8);
-  const long = SUBJECTS.slice(1).map((n) => skills.filter((s) => s.subject === n).reduce((a, b) => (runs.get(b.id).length > runs.get(a.id).length ? b : a))).sort((a, b) => runs.get(b.id).length - runs.get(a.id).length);
-  return [el("h2", {}, "Tap a skill to see its chain"), key(),
+  const long = SUBJECTS.filter((n) => active.has(n) && (n !== "think" || active.size === 1)).map((n) => skills.filter((s) => s.subject === n).reduce((a, b) => (runs.get(b.id).length > runs.get(a.id).length ? b : a))).sort((a, b) => runs.get(b.id).length - runs.get(a.id).length);
+  return [key(), el("h2", {}, "Tap a skill to see its chain"),
+    el("p", { class: "dim" }, active.size < SUBJECTS.length ? `${skills.length} of ${everything.length} skills showing.${skills.some((s) => s.via.length) ? " Dotted lines pass through a hidden subject." : ""}` : `${skills.length} skills. Tap a subject above to hide it.`),
     el("h3", {}, "The longest chains end at"), el("ul", {}, ...long.map((s) => link(s, `${runs.get(s.id).length} in a row`))),
     el("h3", {}, "Most rests on"), el("ul", {}, ...heavy.map((s) => link(s, `${weight.get(s.id)} later skills`))),
     known.size ? el("h3", {}, "Ready next") : null, known.size ? el("ul", {}, ...next(skills, known).slice(0, 8).map((s) => link(s))) : null,
@@ -107,9 +130,15 @@ function wordsChain() {
   const others = [...new Set((mode === "needs" ? before : after).map((x) => x.subject))].filter((x) => x !== s.subject);
   const count = mode === "needs" ? before.length : after.length;
   const todo = before.filter((x) => !known.has(x.id)), acts = activities.filter((a) => a.skill === picked), together = acts.find((a) => a.kind === "together"), app = acts.find((a) => a.kind === "app" && a.ready);
-  return [el("h2", {}, s.can),
-    el("p", {}, count ? (mode === "needs" ? `${plural(count, "skill")} come${count === 1 ? "s" : ""} first.` : `${plural(count, "later skill")} rest${count === 1 ? "s" : ""} on this.`) + ` The thick line is the longest run: ${run.length} in a row.` + (others.length ? ` It draws in ${others.join(" and ")}.` : "") : mode === "needs" ? "Nothing on the map has to come first." : "Nothing on the map builds on this yet."),
+  const skipped = [...new Set((mode === "needs" ? [...before, s] : after).flatMap((x) => x.hidden))].map((id) => full.get(id));
+  return [key(), el("h2", {}, s.can),
+    el("p", {}, count ? (mode === "needs" ? `${plural(count, "skill")} come${count === 1 ? "s" : ""} first.` : `${plural(count, "later skill")} rest${count === 1 ? "s" : ""} on this.`) + ` The thick line is the longest run: ${run.length} in a row.` + (others.length ? ` It draws in ${names(others)}.` : "") : mode === "needs" ? "Nothing on the map has to come first." : "Nothing on the map builds on this yet."),
     el("p", { class: "dim" }, `${BANDS[bandOf(s)][0]}, ${s.subject}${s.standard ? `. Lines up with ${s.standard}` : ""}`),
+    ...[...new Set(skipped.map((x) => x.subject))].map((n) => {
+      const all = skipped.filter((x) => x.subject === n), near = all.filter((x) => (mode === "needs" ? [...before, s] : after).some((y) => full.get(y.id).needs.includes(x.id)));
+      const main = near.length ? near : all.slice(0, 1), rest = all.length - main.length;
+      return el("p", {}, `${mode === "needs" ? "Also needs" : "Later skills also need"} ${n}: ${names(main.map((x) => x.name))}${rest ? `, and ${rest} before ${main.length > 1 ? "those" : "that"}` : ""}. `, el("button", { type: "button", class: "link", onclick: () => toggle(n) }, `Show ${n}`));
+    }),
     known.has(picked) ? el("button", { type: "button", class: "act", onclick: () => mark([picked], false) }, "Not yet, actually")
       : el("button", { type: "button", class: "act", onclick: () => mark([...todo.map((x) => x.id), picked], true) }, todo.length ? `Can do this and the ${todo.length} before it` : "Can do this"),
     together ? el("h3", {}, "Try it together") : null, together ? el("p", {}, together.do) : null, together ? el("p", { class: "dim" }, `Look for: ${together.look_for}`) : null,
@@ -132,6 +161,7 @@ function open(id) { location.hash = id ? `${id}/${id === picked ? mode : byId.ge
 function route() {
   const [id, m] = decodeURIComponent(location.hash.slice(1)).split("/"), was = picked;
   if (!was) place = { x: scroll.scrollLeft, y: scroll.scrollTop };
+  if (full.has(id) && !byId.has(id)) choose(new Set([...active, full.get(id).subject]));
   picked = byId.has(id) ? id : null;
   mode = m === "leads" ? "leads" : "needs";
   draw();
@@ -140,10 +170,10 @@ function route() {
 function mark(ids, yes) { ids.forEach((id) => (yes ? known.add(id) : known.delete(id))); try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch { /* not kept */ } const { scrollLeft: x, scrollTop: y } = scroll; draw(); scroll.scrollTo(x, y); }
 $("all").onclick = () => open(null);
 $("modes").onclick = (e) => { const m = e.target.dataset.mode; if (m) location.hash = `${picked}/${m}`; };
-$("names").append(...skills.map((s) => el("option", { value: s.name })));
 $("find").oninput = (e) => { const s = skills.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (s) { e.target.value = ""; e.target.blur(); open(s.id); } };
 addEventListener("keydown", (e) => { if (e.key === "Escape" && picked) open(null); });
 addEventListener("hashchange", route);
 let size = scroll.clientWidth;
 addEventListener("resize", () => { if (picked && scroll.clientWidth !== size) { size = scroll.clientWidth; drawChain(); center(); } });
+choose(active);
 route();

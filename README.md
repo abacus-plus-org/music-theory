@@ -46,7 +46,7 @@ Add one entry to `exercises/index.js`. It lists its levels and returns a questio
 
 ## Skill map
 
-`skills/` holds 114 skills from toddler to 5th grade, one JSON file per subject, and a page that shows any skill's chain: what it takes, or what it opens. Each skill lists only what must come directly before it in `needs`; the page works out the rest. `node skills/check.mjs` catches loops, broken links and links that are already implied. `standard` names the Common Core standard a skill lines up with. The links are our own draft and need a teacher's review.
+`skills/` holds 114 skills from toddler to 5th grade, one JSON file per subject, and a page that shows any skill's chain: what it takes, or what it opens. Each skill lists only what must come directly before it in `needs`; the page works out the rest. The subject buttons narrow the map; a chain that runs through a hidden subject stays joined with a dotted line. `node skills/check.mjs` catches loops, broken links and links that are already implied. `standard` names the Common Core standard a skill lines up with. The links are our own draft and need a teacher's review.
 
 ## Tests
 
