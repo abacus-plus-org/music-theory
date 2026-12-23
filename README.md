@@ -38,7 +38,7 @@ Add one entry to `exercises/index.js`. It lists its levels and returns a questio
 | `theory/` | `music.js` spelling, scales, chords, keys; `judge.js` is this the answer?; `adapt.js` what to ask next | nothing |
 | `exercises/` | The exercises, as definitions | `theory/` |
 | `ui/` | Staff, keys, sound, and the `<music-exercise>` element | all of the above |
-| `app.js`, `index.html` | The standalone app: a list around one element | `ui/`, `exercises/` |
+| `app.js`, `index.html` | The standalone app: a menu above one element | `ui/`, `exercises/` |
 
 ## Tests
 

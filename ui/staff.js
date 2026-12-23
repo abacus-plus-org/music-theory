@@ -62,6 +62,7 @@ function drawColumn(root, column, x, { y, top, bottom, head, signature }) {
     n.lane = lane;
     widths[lane] = Math.max(widths[lane] || 0, width(sign) + 2);
   }
+  x += Math.max(0, widths.reduce((a, b) => a + b, 0) - 20); // keep a crowd of accidentals off the clef
   for (const n of notes) {
     const g = svg("g", { class: "note " + (n.state || ""), "data-note": n.name });
     const nx = x + n.dx, ny = y(n.position);

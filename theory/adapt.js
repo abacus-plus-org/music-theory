@@ -40,7 +40,7 @@ export function update(progress, { item, firstTry, ms }, levels) {
   let change = 0;
   if (p.auto) {
     const sum = (n) => p.recent.slice(-n).reduce((a, b) => a + b, 0);
-    if (p.since >= 8 && sum(8) >= 7 && p.level < levels - 1) change = 1;
+    if (((p.since >= 4 && sum(4) === 4) || (p.since >= 8 && sum(8) >= 7)) && p.level < levels - 1) change = 1;
     else if (p.since >= 6 && sum(6) <= 2 && p.level > 0) change = -1;
     if (change) { p.level += change; p.since = 0; p.recent = []; }
   }

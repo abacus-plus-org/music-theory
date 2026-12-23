@@ -110,7 +110,7 @@ export const EXERCISES = [
 
   /* ---------- Build: it's named, play it ---------- */
   {
-    id: "build-note", group: "Build", title: "Find the note",
+    id: "build-note", group: "Build", title: "Notes",
     levels: [
       { label: "White keys", names: NATURALS },
       { label: "Sharps", names: ["C#", "D#", "F#", "G#", "A#", ...NATURALS] },

@@ -21,6 +21,7 @@ import { parse, midiOf, midiName, spell, say } from "../theory/music.js";
 import { byId } from "../exercises/index.js";
 
 const SLIP_MS = 90;       // in a chord, a brushed key let go this fast isn't a mistake
+const STUCK_MS = 8000;
 const KEY = "music-exercise.";
 export const localStore = {
   get(id) { try { return JSON.parse(localStorage.getItem(KEY + id)); } catch { return null; } },
@@ -39,7 +40,6 @@ export class MusicExercise extends HTMLElement {
     this.timers = new Set();
     this.held = new Set();
 
-    this.levels = el("select", { "aria-label": "Level", onchange: () => this.chooseLevel(this.levels.value) });
     this.chip = el("button", { type: "button", class: "chip", onclick: () => this.midi.connect() });
     this.tally = el("span", { class: "tally" });
     this.ask = el("h2", { "aria-live": "polite" });
@@ -47,12 +47,11 @@ export class MusicExercise extends HTMLElement {
     this.message = el("p", { class: "message", role: "status" });
     this.hearButton = el("button", { type: "button", onclick: () => this.hear() }, "Hear it again");
     this.showButton = el("button", { type: "button", onclick: () => this.showMe() }, "Show me");
-    this.skipButton = el("button", { type: "button", onclick: () => this.next() }, "Skip");
     this.again = el("button", { type: "button", class: "main", hidden: true, onclick: () => this.restart() }, "Go again");
     this.root = el("div", { class: "player" },
-      el("div", { class: "bar" }, this.levels, this.tally, this.chip),
+      el("div", { class: "bar" }, this.tally, this.chip),
       el("div", { class: "stage" }, this.ask, this.paper, this.message,
-        el("div", { class: "buttons" }, this.hearButton, this.showButton, this.skipButton, this.again)),
+        el("div", { class: "buttons" }, this.hearButton, this.showButton, this.again)),
       this.keys.root);
     this.attachShadow({ mode: "open" }).append(el("link", { rel: "stylesheet", href: new URL("exercise-element.css", import.meta.url).href }), this.root);
 
@@ -94,13 +93,12 @@ export class MusicExercise extends HTMLElement {
     this.progress = { ...emptyProgress(), ...this.store.get(this.exercise.id) };
     this.progress.level = Math.min(this.progress.level, this.exercise.levels.length - 1);
     const pinned = Number(this.getAttribute("level"));
-    if (pinned) { this.progress.auto = false; this.progress.level = Math.min(pinned, this.exercise.levels.length) - 1; }
-    this.levels.disabled = !!pinned;
+    this.progress.auto = !pinned;
+    if (pinned) { this.progress.level = Math.min(pinned, this.exercise.levels.length) - 1; }
     this.session = { asked: 0, right: 0, times: [] };
     this.last = null;
     this.note = "";
     this.again.hidden = true;
-    this.drawLevels();
     this.next();
   }
   chooseLevel(value) {
@@ -108,20 +106,11 @@ export class MusicExercise extends HTMLElement {
     if (!this.progress.auto) this.progress.level = Number(value);
     Object.assign(this.progress, { since: 0, recent: [] });
     this.store.set(this.exercise.id, this.progress);
-    this.drawLevels();
     this.next();
-    this.levels.blur();
-  }
-  drawLevels() {
-    const { auto, level } = this.progress, { levels } = this.exercise;
-    this.levels.replaceChildren(
-      el("option", { value: "auto", selected: auto }, auto ? `Level ${level + 1}: ${levels[level].label}` : "Adjust the level for me"),
-      ...levels.map((l, i) => el("option", { value: i, selected: !auto && i === level }, auto ? `Stay on ${i + 1}: ${l.label}` : `Level ${i + 1}: ${l.label}`)));
-    this.dispatchEvent(new CustomEvent("levelchange", { bubbles: true, detail: { exercise: this.exercise.id, level: level + 1 } }));
   }
   drawTally() {
-    const goal = Number(this.getAttribute("goal")), { asked, right } = this.session;
-    this.tally.textContent = goal ? `${Math.min(asked + (this.done ? 0 : 1), goal)} of ${goal}` : asked ? `${right} of ${asked} first try` : "";
+    const goal = Number(this.getAttribute("goal")), { asked } = this.session;
+    this.tally.textContent = goal ? `${Math.min(asked + (this.done ? 0 : 1), goal)} of ${goal}` : "";
   }
   drawConnection() {
     const [short, long = ""] = connectionText(this.midi);
@@ -148,7 +137,10 @@ export class MusicExercise extends HTMLElement {
     this.keys.latch = q.expect.mode === "chord";
     this.ask.textContent = q.ask;
     this.hearButton.hidden = !q.hear;
-    this.showButton.hidden = this.skipButton.hidden = false;
+    // Help stays out of the way until it looks wanted.
+    this.showButton.hidden = true;
+    this.root.classList.remove("helping");
+    this.after(STUCK_MS, () => { if (!this.done) this.showButton.hidden = false; });
     this.say(this.note || (this.keys.latch && this.midi.status !== "connected" ? "Tap each key. It stays down until you tap it again." : ""), this.note ? "good" : "");
     this.note = "";
     this.drawTally();
@@ -221,15 +213,18 @@ export class MusicExercise extends HTMLElement {
   }
   miss(n) {
     this.misses++;
+    this.showButton.hidden = false;
     const wrote = (this.stray = this.spellNear(n, this.target()));
     this.keys.mark(n, "bad");
     const { mode, notes } = this.q.expect;
-    this.say(`That's ${say(wrote)}.${mode === "interval" && !this.matched.length ? ` Start from ${say(notes[0])}.` : this.misses > 1 ? " Stuck? Tap Show me." : ""}`, "bad");
+    this.say(`That's ${say(wrote)}.${mode === "interval" && !this.matched.length ? ` Start from ${say(notes[0])}.` : ""}`, "bad");
     if (this.keys.latched.has(n)) this.after(350, () => this.keys.unlatch(n));
     this.draw();
   }
   showMe() {
     this.helped = true;
+    this.showButton.hidden = true;
+    this.root.classList.add("helping");
     const { mode, notes } = this.q.expect;
     this.stray = null;
     this.keys.hint((mode === "sequence" && notes.length > 1 ? notes.slice(this.matched.length) : notes).map((name) => ({ name, midi: midiOf(name) })));
@@ -244,14 +239,14 @@ export class MusicExercise extends HTMLElement {
     this.keys.mark(n, "good");
     this.keys.hint(null);
     this.say(q.answer, "good");
-    this.showButton.hidden = this.skipButton.hidden = true;
+    this.showButton.hidden = true;
     this.session.asked++;
     if (firstTry) { this.session.right++; this.session.times.push(ms); }
     const { progress, change } = update(this.progress, { item: q.item, firstTry, ms }, this.exercise.levels.length);
     const level = this.progress.level;
     this.progress = progress;
     this.store.set(this.exercise.id, progress);
-    if (change) { this.drawLevels(); this.note = `${change > 0 ? "Moving up" : "Stepping back"}: ${this.exercise.levels[progress.level].label}`; this.last = null; }
+    if (change) { this.note = `${change > 0 ? "Moving up" : "Stepping back"}: ${this.exercise.levels[progress.level].label}`; this.last = null; }
     this.drawTally();
     this.emit("answer", { item: q.item, level: level + 1, firstTry, ms: Math.round(ms) });
     const goal = Number(this.getAttribute("goal"));

@@ -83,7 +83,7 @@ const tests = {
   },
   async "levels rise, and are remembered"() {
     const page = await open("#build-note");
-    for (let i = 0; i < 8; i++) { await answer(page); if (i < 7) await page.evaluate(() => mx.next()); }
+    for (let i = 0; i < 4; i++) { await answer(page); if (i < 3) await page.evaluate(() => mx.next()); }
     await page.waitForFunction(() => /Moving up: Sharps/.test(mx.message.textContent));
     await page.reload();
     await page.waitForFunction(() => window.mx?.q);

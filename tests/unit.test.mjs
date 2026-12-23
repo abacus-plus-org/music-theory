@@ -59,7 +59,7 @@ test("intervals: together or apart, either order, in the right direction", () =>
 
 test("levels move up when it's easy and down when it's not; a pinned level stays", () => {
   let p = emptyProgress(), change;
-  for (let i = 0; i < 8; i++) ({ progress: p, change } = update(p, { item: "x", firstTry: true, ms: 900 }, 3));
+  for (let i = 0; i < 4; i++) ({ progress: p, change } = update(p, { item: "x", firstTry: true, ms: 900 }, 3));
   assert.deepEqual([p.level, change], [1, 1]);
   for (let i = 0; i < 6; i++) ({ progress: p, change } = update(p, { item: "x", firstTry: false, ms: 900 }, 3));
   assert.deepEqual([p.level, change], [0, -1]);
