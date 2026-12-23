@@ -5,7 +5,6 @@
    "id": "letters.sing-alphabet",
    "name": "Alphabet song",
    "can": "Sing most of the alphabet song",
-   "about": 2.5,
    "needs": [],
    "helps": [
     "letters.name-a-g",
@@ -16,7 +15,6 @@
    "id": "letters.match-shapes",
    "name": "Match letters",
    "can": "Match a letter to the same letter",
-   "about": 3,
    "needs": [
     "think.match-same"
    ]
@@ -25,7 +23,6 @@
    "id": "letters.name-a-g",
    "name": "Name A to G",
    "can": "Name the letters A to G in any order",
-   "about": 4,
    "needs": [
     "letters.match-shapes"
    ]
@@ -34,7 +31,6 @@
    "id": "letters.order-a-g",
    "name": "Order A to G",
    "can": "Put the letters A to G in order",
-   "about": 4.5,
    "needs": [
     "letters.name-a-g"
    ]
@@ -43,7 +39,6 @@
    "id": "reading.rhyme",
    "name": "Hear rhymes",
    "can": "Say whether two words rhyme",
-   "about": 4,
    "standard": "RF.K.2a",
    "needs": []
   },
@@ -51,7 +46,6 @@
    "id": "reading.syllables",
    "name": "Clap syllables",
    "can": "Clap the parts of a spoken word",
-   "about": 4,
    "standard": "RF.K.2b",
    "needs": []
   },
@@ -59,7 +53,6 @@
    "id": "reading.talk-about-story",
    "name": "Talk about a story",
    "can": "Answer who and what about a story read aloud",
-   "about": 3.5,
    "standard": "RL.K.1",
    "needs": []
   },
@@ -67,7 +60,6 @@
    "id": "reading.print-direction",
    "name": "Follow print",
    "can": "Point along print from left to right, top to bottom",
-   "about": 4.5,
    "standard": "RF.K.1a",
    "needs": []
   },
@@ -75,7 +67,6 @@
    "id": "reading.all-letters",
    "name": "All letters",
    "can": "Name every capital and small letter",
-   "about": 5,
    "standard": "RF.K.1d",
    "needs": [
     "letters.name-a-g"
@@ -85,7 +76,6 @@
    "id": "reading.first-sound",
    "name": "Hear sounds in words",
    "can": "Say the first, middle and last sound of a short word",
-   "about": 5,
    "standard": "RF.K.2d",
    "needs": [
     "reading.syllables",
@@ -96,7 +86,6 @@
    "id": "reading.letter-sounds",
    "name": "Letter sounds",
    "can": "Say the common sound for each letter",
-   "about": 5.5,
    "standard": "RF.K.3a",
    "needs": [
     "reading.all-letters",
@@ -107,7 +96,6 @@
    "id": "reading.retell",
    "name": "Retell a story",
    "can": "Retell a familiar story with its main events in order",
-   "about": 5.5,
    "standard": "RL.K.2",
    "needs": [
     "reading.talk-about-story"
@@ -117,7 +105,6 @@
    "id": "reading.short-words",
    "name": "Read short words",
    "can": "Sound out words like cat and sun",
-   "about": 5.5,
    "standard": "RF.1.3b",
    "needs": [
     "reading.letter-sounds"
@@ -127,7 +114,6 @@
    "id": "reading.common-words",
    "name": "Common words",
    "can": "Read words like the, said and you on sight",
-   "about": 5.5,
    "standard": "RF.K.3c",
    "needs": [
     "reading.all-letters",
@@ -138,7 +124,6 @@
    "id": "reading.two-letter-sounds",
    "name": "sh, ch, th",
    "can": "Read words with two letters that make one sound",
-   "about": 6,
    "standard": "RF.1.3a",
    "needs": [
     "reading.short-words"
@@ -148,7 +133,6 @@
    "id": "reading.simple-sentences",
    "name": "Read sentences",
    "can": "Read and understand a simple sentence",
-   "about": 6,
    "standard": "RF.1.4a",
    "needs": [
     "reading.short-words",
@@ -159,7 +143,6 @@
    "id": "reading.long-vowels",
    "name": "Long vowels",
    "can": "Read words like cake and rain",
-   "about": 6.5,
    "standard": "RF.1.3c",
    "needs": [
     "reading.two-letter-sounds"
@@ -169,7 +152,6 @@
    "id": "reading.two-part-words",
    "name": "Two-syllable words",
    "can": "Break a two-syllable word apart to read it",
-   "about": 7,
    "standard": "RF.2.3c",
    "needs": [
     "reading.long-vowels"
@@ -179,7 +161,6 @@
    "id": "reading.fluent",
    "name": "Read smoothly",
    "can": "Read a grade 2 page aloud smoothly and make sense of it",
-   "about": 7.5,
    "standard": "RF.2.4",
    "needs": [
     "reading.simple-sentences",
@@ -190,7 +171,6 @@
    "id": "reading.story-lesson",
    "name": "Lesson of a story",
    "can": "Say what lesson a story teaches and how you know",
-   "about": 7.5,
    "standard": "RL.2.2",
    "needs": [
     "reading.retell",
@@ -201,7 +181,6 @@
    "id": "reading.prefix-suffix",
    "name": "Prefixes and suffixes",
    "can": "Use parts like un- and -less to work out a word",
-   "about": 8,
    "standard": "RF.3.3a",
    "needs": [
     "reading.two-part-words"
@@ -211,7 +190,6 @@
    "id": "reading.context-clues",
    "name": "Clues to meaning",
    "can": "Use the rest of the sentence to work out a new word",
-   "about": 8,
    "standard": "L.3.4a",
    "needs": [
     "reading.fluent"
@@ -221,7 +199,6 @@
    "id": "reading.main-idea",
    "name": "Main idea",
    "can": "Give the main idea of a passage and the details behind it",
-   "about": 8.5,
    "standard": "RI.3.2",
    "needs": [
     "reading.fluent",
@@ -232,7 +209,6 @@
    "id": "reading.long-words",
    "name": "Long words",
    "can": "Read unfamiliar long words using their parts",
-   "about": 9,
    "standard": "RF.4.3a",
    "needs": [
     "reading.prefix-suffix"
@@ -242,7 +218,6 @@
    "id": "reading.infer",
    "name": "Read between the lines",
    "can": "Use details to explain something the text doesn't say outright",
-   "about": 9,
    "standard": "RL.4.1",
    "needs": [
     "reading.main-idea",
@@ -253,7 +228,6 @@
    "id": "reading.theme",
    "name": "Theme",
    "can": "Find the theme of a story, play or poem from its details",
-   "about": 9.5,
    "standard": "RL.4.2",
    "needs": [
     "reading.infer",
@@ -264,7 +238,6 @@
    "id": "reading.summarize",
    "name": "Summarize",
    "can": "Summarize a text in a few sentences",
-   "about": 9.5,
    "standard": "RI.4.2",
    "needs": [
     "reading.main-idea",
@@ -275,7 +248,6 @@
    "id": "reading.compare-sources",
    "name": "Combine sources",
    "can": "Put together information from several texts on one topic",
-   "about": 10,
    "standard": "RI.5.9",
    "needs": [
     "reading.summarize",

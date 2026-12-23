@@ -46,7 +46,14 @@ Add one entry to `exercises/index.js`. It lists its levels and returns a questio
 
 ## Skill map
 
-`skills/` holds 114 skills from toddler to 5th grade, one JSON file per subject, and a page that shows any skill's chain: what it takes, or what it opens. Each skill lists only what must come directly before it in `needs`; the page works out the rest. The subject buttons narrow the map; a chain that runs through a hidden subject stays joined with a dotted line. `node skills/check.mjs` catches loops, broken links and links that are already implied. `standard` names the Common Core standard a skill lines up with. The links are our own draft and need a teacher's review.
+`skills/` holds 116 skills, from first words and counting to 5th grade work, one JSON file per subject, and a page that shows any skill's chain: what it takes, or what it opens. Each skill lists only what must come directly before it in `needs`; the page works out the rest. The subject buttons narrow the map; a chain that runs through a hidden subject stays joined with a dotted line. `node skills/check.mjs` catches loops, broken links and links that are already implied. `standard` names the Common Core standard a skill lines up with. The links are our own draft and need a teacher's review.
+
+There are no ages or grades. A skill opens for one of two reasons:
+
+- `needs`: what a child must already know. This is the only gate for knowledge, however old or young the child is.
+- `body`: what the body must be able to do, in words you can check by looking ("Has a hand that reaches across five white keys"). Only for skills that truly depend on strength, control, reach or size.
+
+The checker rejects ages, and rejects any knowledge skill that waits on a body skill: a child who can't write numbers yet can still learn what they mean.
 
 ## Tests
 

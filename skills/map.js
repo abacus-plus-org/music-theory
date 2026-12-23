@@ -14,8 +14,7 @@ try { known = new Set((JSON.parse(localStorage.getItem(KEY)) || []).filter((id) 
 let active = new Set(SUBJECTS);
 try { const saved = (JSON.parse(localStorage.getItem(KEY + ".subjects")) || []).filter((n) => SUBJECTS.includes(n)); if (saved.length) active = new Set(saved); } catch { /* show all */ }
 
-const BANDS = [["Toddler", 0], ["Preschool", 3], ["Kindergarten", 5], ["1st grade", 6], ["2nd grade", 7], ["3rd grade", 8], ["4th grade", 9], ["5th grade", 10]];
-const bandOf = (s) => BANDS.findLastIndex(([, from]) => s.about >= from);
+const bandOf = (s) => runs.get(s.id).length - 1; // how many steps in, never how old
 const edgesAmong = (list) => { const ids = new Set(list.map((s) => s.id)); return list.flatMap((s) => s.needs.filter((n) => ids.has(n)).map((n) => [n, s.id])); };
 const isVia = (a, b) => byId.get(b).via.includes(a);
 const names = (list) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`);
@@ -40,8 +39,8 @@ function toggle(name) {
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const node = (s, x, y, w, h, extra = "") => el("button", {
-  type: "button", class: `node ${s.subject} ${known.has(s.id) ? "known" : ""} ${extra}`, "data-id": s.id, title: s.can,
-  "aria-label": `${s.name}, ${s.subject}${known.has(s.id) ? ", can do" : ""}`,
+  type: "button", class: `node ${s.subject} ${known.has(s.id) ? "known" : ""} ${s.body ? "body" : ""} ${extra}`, "data-id": s.id, title: s.can,
+  "aria-label": `${s.name}, ${s.subject}${s.body ? ", depends on the body" : ""}${known.has(s.id) ? ", can do" : ""}`,
   style: `left:${x}px;top:${y}px;width:${w}px;height:${h}px`, onclick: () => open(s.id),
 }, s.name);
 
@@ -54,12 +53,14 @@ function drawAll() {
   const shown = SUBJECTS.filter((n) => active.has(n));
   for (const name of shown) { lanes[name] = { left, width: slots[name] * SX }; left += slots[name] * SX + 10; }
   let top = HEAD;
-  BANDS.forEach(([label], b) => {
+  const steps = Math.max(...skills.map(bandOf)) + 1;
+  for (let b = 0; b < steps; b++) {
+    const label = b ? `Step ${b + 1}` : "Can start any time";
     const mine = skills.filter((s) => bandOf(s) === b), full = new Map();
     let deepest = 0;
     bands.push([label, top]);
     // Whatever a skill needs is always drawn above it.
-    for (const s of [...mine].sort((a, c) => runs.get(a.id).length - runs.get(c.id).length)) {
+    for (const s of [...mine].sort((a, c) => weight.get(c.id) - weight.get(a.id))) {
       let row = Math.max(0, ...s.needs.map((n) => at.get(n)).filter((p) => p && p.band === b).map((p) => p.row + 1));
       const key = () => `${s.subject} ${row}`;
       while ((full.get(key()) || []).length >= slots[s.subject]) row++;
@@ -71,7 +72,7 @@ function drawAll() {
       at.set(s.id, { x: lane.left + SX * (slot + 0.5), y: top + 32 + H / 2 + row * SY, band: b, row });
     }
     top += 32 + (deepest + 1) * SY + 6;
-  });
+  }
   const lines = edgesAmong(skills).map(([a, b]) => { const p = at.get(a), q = at.get(b), y1 = p.y + H / 2, y2 = q.y - H / 2, d = Math.max(14, (y2 - y1) * 0.5); return { a, b, path: svg("path", { class: isVia(a, b) ? "via" : "", d: `M${p.x} ${y1}C${p.x} ${y1 + d} ${q.x} ${y2 - d} ${q.x} ${y2}` }) }; });
   map.className = "over";
   map.style.cssText = `width:${left}px;height:${top + 10}px;zoom:${innerWidth > 800 ? Math.max(0.85, Math.min(1.15, (scroll.clientWidth - 4) / left)) : 1}`;
@@ -120,6 +121,7 @@ function wordsAll() {
   const long = SUBJECTS.filter((n) => active.has(n) && (n !== "think" || active.size === 1)).map((n) => skills.filter((s) => s.subject === n).reduce((a, b) => (runs.get(b.id).length > runs.get(a.id).length ? b : a))).sort((a, b) => runs.get(b.id).length - runs.get(a.id).length);
   return [key(), el("h2", {}, "Tap a skill to see its chain"),
     el("p", { class: "dim" }, active.size < SUBJECTS.length ? `${skills.length} of ${everything.length} skills showing.${skills.some((s) => s.via.length) ? " Dotted lines pass through a hidden subject." : ""}` : `${skills.length} skills. Tap a subject above to hide it.`),
+    el("p", { class: "dim" }, "What comes next depends on what a child already knows, never on age. ", el("span", { class: "body sample" }, "Outlined"), " skills also depend on the body."),
     el("h3", {}, "The longest chains end at"), el("ul", {}, ...long.map((s) => link(s, `${runs.get(s.id).length} in a row`))),
     el("h3", {}, "Most rests on"), el("ul", {}, ...heavy.map((s) => link(s, `${weight.get(s.id)} later skills`))),
     known.size ? el("h3", {}, "Ready next") : null, known.size ? el("ul", {}, ...next(skills, known).slice(0, 8).map((s) => link(s))) : null,
@@ -133,7 +135,8 @@ function wordsChain() {
   const skipped = [...new Set((mode === "needs" ? [...before, s] : after).flatMap((x) => x.hidden))].map((id) => full.get(id));
   return [key(), el("h2", {}, s.can),
     el("p", {}, count ? (mode === "needs" ? `${plural(count, "skill")} come${count === 1 ? "s" : ""} first.` : `${plural(count, "later skill")} rest${count === 1 ? "s" : ""} on this.`) + ` The thick line is the longest run: ${run.length} in a row.` + (others.length ? ` It draws in ${names(others)}.` : "") : mode === "needs" ? "Nothing on the map has to come first." : "Nothing on the map builds on this yet."),
-    el("p", { class: "dim" }, `${BANDS[bandOf(s)][0]}, ${s.subject}${s.standard ? `. Lines up with ${s.standard}` : ""}`),
+    el("p", { class: "dim" }, `${s.subject[0].toUpperCase() + s.subject.slice(1)}, step ${bandOf(s) + 1}${s.standard ? `. Lines up with ${s.standard}` : ""}`),
+    s.body ? el("p", { class: "gate" }, el("strong", {}, "Depends on the body. "), `${s.body}. That takes growth as well as practice, so check the child, not their age.`) : null,
     ...[...new Set(skipped.map((x) => x.subject))].map((n) => {
       const all = skipped.filter((x) => x.subject === n), near = all.filter((x) => (mode === "needs" ? [...before, s] : after).some((y) => full.get(y.id).needs.includes(x.id)));
       const main = near.length ? near : all.slice(0, 1), rest = all.length - main.length;

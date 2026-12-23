@@ -14,7 +14,7 @@ header button,header input{min-height:40px;border:1px solid var(--line);border-r
 .band{position:absolute;left:0;right:0;border-top:1px solid var(--line);padding:5px 0 0 10px;color:var(--dim)}
 .node{position:absolute;transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1.15;padding:3px 5px;border-radius:9px;border:1.5px solid transparent;cursor:pointer;color:var(--ink);overflow-wrap:anywhere}
 .think{background:#e9e3f7}.reading{background:#d9e8fb}.writing{background:#d5efe9}.math{background:#fbe8c6}.music{background:#f9dce2}
-.node:hover{border-color:var(--dim)}.node.known{background:var(--good);color:#fff}
+.body{border:2px solid var(--ink)}.sample{border-radius:6px;padding:0 6px;color:var(--ink)}.gate{padding:10px 12px;border:2px solid var(--ink);border-radius:9px}.node:hover{border-color:var(--dim)}.node.known{background:var(--good);color:#fff}
 .node.picked{background:var(--ink);color:#fff;font-size:15px}
 .node.faint{background:#f3f4f7;color:#7b8492}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}

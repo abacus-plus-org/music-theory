@@ -5,21 +5,18 @@
    "id": "think.copy-action",
    "name": "Copy an action",
    "can": "Copy one simple action",
-   "about": 1.5,
    "needs": []
   },
   {
    "id": "think.match-same",
    "name": "Match same",
    "can": "Find the one that's the same",
-   "about": 2,
    "needs": []
   },
   {
    "id": "think.repeat-pattern",
    "name": "Patterns",
    "can": "Continue a pattern of two things",
-   "about": 4,
    "needs": [
     "think.match-same"
    ],

@@ -5,14 +5,12 @@
    "id": "music.move-to-music",
    "name": "Move to music",
    "can": "Move when music plays",
-   "about": 1.5,
    "needs": []
   },
   {
    "id": "music.stop-go",
    "name": "Stop and go",
    "can": "Stop when the music stops",
-   "about": 2,
    "needs": [
     "music.move-to-music"
    ]
@@ -21,14 +19,12 @@
    "id": "music.loud-quiet",
    "name": "Loud and quiet",
    "can": "Play loud and quiet on purpose",
-   "about": 2,
    "needs": []
   },
   {
    "id": "music.fast-slow",
    "name": "Fast and slow",
    "can": "Move fast and slow on purpose",
-   "about": 2.5,
    "needs": [
     "music.move-to-music"
    ],
@@ -40,21 +36,23 @@
    "id": "music.one-finger",
    "name": "One finger, one key",
    "can": "Press one piano key at a time with one finger",
-   "about": 3,
-   "needs": []
+   "needs": [],
+   "helps": [
+    "music.find-c",
+    "music.read-c-g"
+   ],
+   "body": "Can move one finger without the others"
   },
   {
    "id": "music.high-low",
    "name": "High and low",
    "can": "Say which sound is high and which is low",
-   "about": 3.5,
    "needs": []
   },
   {
    "id": "music.copy-rhythm",
    "name": "Copy a rhythm",
    "can": "Clap back a short rhythm",
-   "about": 3.5,
    "needs": [
     "think.copy-action"
    ],
@@ -66,7 +64,6 @@
    "id": "music.steady-beat",
    "name": "Steady beat",
    "can": "Clap eight steady beats",
-   "about": 4,
    "needs": [
     "music.stop-go"
    ],
@@ -78,7 +75,6 @@
    "id": "music.count-beats-4",
    "name": "Count 4 beats",
    "can": "Count 1, 2, 3, 4 over and over with a beat",
-   "about": 4.5,
    "needs": [
     "music.steady-beat",
     "math.say-to-5"
@@ -88,9 +84,7 @@
    "id": "music.black-key-groups",
    "name": "Black key groups",
    "can": "Find the groups of two and three black keys",
-   "about": 4,
    "needs": [
-    "music.one-finger",
     "math.count-things-5"
    ]
   },
@@ -98,7 +92,6 @@
    "id": "music.find-c",
    "name": "Find every C",
    "can": "Find every C",
-   "about": 4.5,
    "needs": [
     "music.black-key-groups",
     "letters.name-a-g"
@@ -108,7 +101,6 @@
    "id": "music.name-white-keys",
    "name": "Name white keys",
    "can": "Find any white key by its letter",
-   "about": 5,
    "needs": [
     "music.find-c",
     "letters.order-a-g"
@@ -118,7 +110,6 @@
    "id": "music.up-down-staff",
    "name": "Up or down",
    "can": "Say whether notes go up or down on the staff",
-   "about": 5,
    "needs": [
     "music.high-low"
    ]
@@ -127,14 +118,12 @@
    "id": "music.line-space",
    "name": "Line or space",
    "can": "Say whether a note is on a line or in a space",
-   "about": 5,
    "needs": []
   },
   {
    "id": "music.read-c-g",
    "name": "Read C to G",
    "can": "Read and play middle C to G",
-   "about": 5.5,
    "needs": [
     "music.name-white-keys",
     "music.up-down-staff",
@@ -145,7 +134,6 @@
    "id": "music.long-short-notes",
    "name": "Long, short notes",
    "can": "Play one-beat and two-beat notes",
-   "about": 5.5,
    "needs": [
     "music.count-beats-4"
    ],
@@ -157,7 +145,6 @@
    "id": "music.fill-four-beats",
    "name": "Fill 4 beats",
    "can": "Make four beats from long and short notes",
-   "about": 6,
    "needs": [
     "music.long-short-notes",
     "math.add-to-5"
@@ -167,7 +154,6 @@
    "id": "music.eighth-notes",
    "name": "Half-beat notes",
    "can": "Play notes that split a beat in two",
-   "about": 7,
    "needs": [
     "music.long-short-notes"
    ]
@@ -176,7 +162,6 @@
    "id": "music.read-treble",
    "name": "Read the treble staff",
    "can": "Read and play every note on the treble staff",
-   "about": 7,
    "needs": [
     "music.read-c-g"
    ]
@@ -185,7 +170,6 @@
    "id": "music.sharps-flats",
    "name": "Sharps and flats",
    "can": "Find and play any sharp or flat",
-   "about": 7.5,
    "needs": [
     "music.name-white-keys"
    ]
@@ -194,7 +178,6 @@
    "id": "music.play-rhythm",
    "name": "Read a melody",
    "can": "Play a short melody with the right notes and rhythm",
-   "about": 7.5,
    "needs": [
     "music.read-treble",
     "music.eighth-notes",
@@ -205,7 +188,6 @@
    "id": "music.time-signature",
    "name": "Time signatures",
    "can": "Say how many beats fill a measure in 3/4 and 4/4",
-   "about": 8,
    "needs": [
     "music.fill-four-beats"
    ]
@@ -214,7 +196,6 @@
    "id": "music.major-scale",
    "name": "Major scales",
    "can": "Build a major scale from whole and half steps",
-   "about": 8.5,
    "needs": [
     "music.sharps-flats",
     "music.read-treble"
@@ -224,7 +205,6 @@
    "id": "music.sixteenth-notes",
    "name": "Quarter-beat notes",
    "can": "Read notes that split a beat into four",
-   "about": 8.5,
    "needs": [
     "music.eighth-notes",
     "math.fraction-meaning"
@@ -234,7 +214,6 @@
    "id": "music.intervals",
    "name": "Intervals",
    "can": "Name the distance between two notes",
-   "about": 9,
    "needs": [
     "music.major-scale"
    ]
@@ -243,10 +222,19 @@
    "id": "music.chords",
    "name": "Chords",
    "can": "Build major and minor chords",
-   "about": 9.5,
    "needs": [
     "music.intervals"
    ]
+  },
+  {
+   "id": "music.play-chord",
+   "name": "Play a chord",
+   "can": "Press the three keys of a chord at the same time",
+   "needs": [
+    "music.chords",
+    "music.one-finger"
+   ],
+   "body": "Has a hand that reaches across five white keys"
   }
  ]
 }

@@ -5,36 +5,33 @@
    "id": "writing.draw-shapes",
    "name": "Draw lines and circles",
    "can": "Copy a line, a cross and a circle",
-   "about": 3.5,
-   "needs": []
+   "needs": [],
+   "body": "Can hold a crayon and steer it"
   },
   {
    "id": "writing.write-letters",
    "name": "Write letters",
    "can": "Write most capital and small letters",
-   "about": 5.5,
    "standard": "L.K.1a",
    "needs": [
     "writing.draw-shapes",
     "reading.all-letters"
-   ]
+   ],
+   "body": "Has the hand control for small, separate strokes"
   },
   {
    "id": "writing.spell-sounds",
    "name": "Spell by sound",
-   "can": "Spell a short word by its sounds",
-   "about": 6,
+   "can": "Spell a short word by its sounds, with letter tiles, typing or a pencil",
    "standard": "L.K.2d",
    "needs": [
-    "writing.write-letters",
     "reading.letter-sounds"
    ]
   },
   {
    "id": "writing.write-sentence",
    "name": "Write a sentence",
-   "can": "Write a full sentence with a capital and an end mark",
-   "about": 6.5,
+   "can": "Write a full sentence with a capital and an end mark, by hand or typing",
    "standard": "L.1.2",
    "needs": [
     "writing.spell-sounds",
@@ -45,7 +42,6 @@
    "id": "writing.sequence-story",
    "name": "Tell it in order",
    "can": "Write about two or more events in order",
-   "about": 7,
    "standard": "W.1.3",
    "needs": [
     "writing.write-sentence",
@@ -56,7 +52,6 @@
    "id": "writing.spelling-patterns",
    "name": "Spelling patterns",
    "can": "Spell new words using patterns like cage and badge",
-   "about": 7.5,
    "standard": "L.2.2d",
    "needs": [
     "writing.spell-sounds",
@@ -67,7 +62,6 @@
    "id": "writing.paragraph",
    "name": "Write a paragraph",
    "can": "Introduce a topic, give facts and wrap up",
-   "about": 8,
    "standard": "W.2.2",
    "needs": [
     "writing.write-sentence",
@@ -78,7 +72,6 @@
    "id": "writing.opinion",
    "name": "Give reasons",
    "can": "Write an opinion and back it with reasons",
-   "about": 8.5,
    "standard": "W.3.1",
    "needs": [
     "writing.paragraph"
@@ -88,7 +81,6 @@
    "id": "writing.join-sentences",
    "name": "Join ideas",
    "can": "Join ideas with words like because and although",
-   "about": 8.5,
    "standard": "L.3.1h",
    "needs": [
     "writing.write-sentence"
@@ -98,7 +90,6 @@
    "id": "writing.essay",
    "name": "Several paragraphs",
    "can": "Group related ideas into paragraphs with an introduction and an ending",
-   "about": 9.5,
    "standard": "W.4.2",
    "needs": [
     "writing.paragraph",
@@ -111,7 +102,6 @@
    "id": "writing.evidence",
    "name": "Use evidence",
    "can": "Support writing with evidence from what you read",
-   "about": 10,
    "standard": "W.5.9",
    "needs": [
     "writing.essay",
@@ -123,7 +113,6 @@
    "id": "writing.research",
    "name": "Short research project",
    "can": "Build knowledge from several sources and write it up",
-   "about": 10.5,
    "standard": "W.5.7",
    "needs": [
     "writing.evidence",

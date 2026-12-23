@@ -5,21 +5,18 @@
    "id": "math.give-one-or-two",
    "name": "One or two",
    "can": "Hand over one thing or two when asked",
-   "about": 2,
    "needs": []
   },
   {
    "id": "math.say-to-5",
    "name": "Say 1 to 5",
    "can": "Say the numbers 1 to 5 in order",
-   "about": 2.5,
    "needs": []
   },
   {
    "id": "math.more-fewer",
    "name": "Which has more",
    "can": "Point to the group that has more",
-   "about": 3,
    "needs": [],
    "helps": [
     "math.add-to-5"
@@ -29,7 +26,6 @@
    "id": "math.count-things-5",
    "name": "Count 5 things",
    "can": "Count up to five things, touching each once",
-   "about": 3.5,
    "needs": [
     "math.say-to-5"
    ],
@@ -41,7 +37,6 @@
    "id": "math.add-to-5",
    "name": "Add up to 5",
    "can": "Put two small groups together and say how many",
-   "about": 5,
    "needs": [
     "math.count-things-5"
    ]
@@ -50,7 +45,6 @@
    "id": "math.two-equal-parts",
    "name": "Share equally",
    "can": "Share something into two equal parts",
-   "about": 5,
    "needs": [
     "math.count-things-5"
    ],
@@ -62,28 +56,35 @@
    "id": "math.count-things-20",
    "name": "Count to 20 things",
    "can": "Count up to twenty things and say how many",
-   "about": 5,
    "standard": "K.CC.5",
    "needs": [
     "math.count-things-5"
    ]
   },
   {
+   "id": "math.read-numbers",
+   "name": "Read numbers",
+   "can": "Read the numbers 0 to 20",
+   "standard": "K.CC.3",
+   "needs": [
+    "math.count-things-20"
+   ]
+  },
+  {
    "id": "math.write-numbers",
    "name": "Write numbers",
    "can": "Write the numbers 0 to 20",
-   "about": 5.5,
    "standard": "K.CC.3",
    "needs": [
-    "math.count-things-20",
+    "math.read-numbers",
     "writing.draw-shapes"
-   ]
+   ],
+   "body": "Has the hand control for small, separate strokes"
   },
   {
    "id": "math.compare-groups",
    "name": "Compare numbers",
    "can": "Say which of two groups or numbers up to ten is more",
-   "about": 5.5,
    "standard": "K.CC.6",
    "needs": [
     "math.count-things-20",
@@ -94,7 +95,6 @@
    "id": "math.count-100",
    "name": "Count to 100",
    "can": "Count to 100 by ones and by tens",
-   "about": 5.5,
    "standard": "K.CC.1",
    "needs": [
     "math.count-things-20"
@@ -104,7 +104,6 @@
    "id": "math.add-sub-10",
    "name": "Add and take away to 10",
    "can": "Add and take away within ten, using things or drawings",
-   "about": 5.5,
    "standard": "K.OA.2",
    "needs": [
     "math.add-to-5",
@@ -115,7 +114,6 @@
    "id": "math.make-10",
    "name": "Make ten",
    "can": "Say what goes with any number to make ten",
-   "about": 5.5,
    "standard": "K.OA.4",
    "needs": [
     "math.add-sub-10"
@@ -125,17 +123,15 @@
    "id": "math.teen-numbers",
    "name": "Ten and some more",
    "can": "See 14 as one ten and four ones",
-   "about": 5.5,
    "standard": "K.NBT.1",
    "needs": [
-    "math.write-numbers"
+    "math.read-numbers"
    ]
   },
   {
    "id": "math.tens-ones",
    "name": "Tens and ones",
    "can": "Say how many tens and ones are in a two-digit number",
-   "about": 6,
    "standard": "1.NBT.2",
    "needs": [
     "math.teen-numbers",
@@ -146,18 +142,16 @@
    "id": "math.equal-sign",
    "name": "What = means",
    "can": "Say whether something like 4 + 1 = 5 is true",
-   "about": 6,
    "standard": "1.OA.7",
    "needs": [
     "math.add-sub-10",
-    "math.write-numbers"
+    "math.read-numbers"
    ]
   },
   {
    "id": "math.facts-20",
    "name": "Add and take away to 20",
    "can": "Add and take away within 20 using a strategy",
-   "about": 6.5,
    "standard": "1.OA.6",
    "needs": [
     "math.make-10",
@@ -169,7 +163,6 @@
    "id": "math.compare-two-digit",
    "name": "Compare to 100",
    "can": "Compare two-digit numbers with < and >",
-   "about": 6.5,
    "standard": "1.NBT.3",
    "needs": [
     "math.tens-ones",
@@ -180,7 +173,6 @@
    "id": "math.measure-units",
    "name": "Measure with units",
    "can": "Measure length by lining up equal units",
-   "about": 6.5,
    "standard": "1.MD.2",
    "needs": [
     "math.count-things-20"
@@ -190,7 +182,6 @@
    "id": "math.halves-fourths",
    "name": "Halves and fourths",
    "can": "Cut a shape into two or four equal parts and name them",
-   "about": 6.5,
    "standard": "1.G.3",
    "needs": [
     "math.two-equal-parts"
@@ -200,7 +191,6 @@
    "id": "math.word-problems-1",
    "name": "Number stories",
    "can": "Solve one-step number stories by adding or taking away",
-   "about": 7,
    "standard": "2.OA.1",
    "needs": [
     "math.facts-20",
@@ -211,7 +201,6 @@
    "id": "math.add-sub-100",
    "name": "Add and take away to 100",
    "can": "Add and take away within 100",
-   "about": 7,
    "standard": "2.NBT.5",
    "needs": [
     "math.facts-20",
@@ -222,7 +211,6 @@
    "id": "math.hundreds",
    "name": "Hundreds, tens, ones",
    "can": "Break a three-digit number into hundreds, tens and ones",
-   "about": 7,
    "standard": "2.NBT.1",
    "needs": [
     "math.tens-ones"
@@ -232,7 +220,6 @@
    "id": "math.skip-count",
    "name": "Skip count",
    "can": "Count by 5s, 10s and 100s",
-   "about": 7,
    "standard": "2.NBT.2",
    "needs": [
     "math.count-100"
@@ -242,7 +229,6 @@
    "id": "math.rows-columns",
    "name": "Rows and columns",
    "can": "Find how many are in equal rows by adding",
-   "about": 7.5,
    "standard": "2.OA.4",
    "needs": [
     "math.facts-20",
@@ -253,7 +239,6 @@
    "id": "math.add-sub-1000",
    "name": "Add and take away to 1,000",
    "can": "Add and take away within 1,000",
-   "about": 8,
    "standard": "3.NBT.2",
    "needs": [
     "math.add-sub-100",
@@ -264,7 +249,6 @@
    "id": "math.multiply-meaning",
    "name": "What × means",
    "can": "Explain 5 × 7 as five groups of seven",
-   "about": 8,
    "standard": "3.OA.1",
    "needs": [
     "math.rows-columns"
@@ -274,7 +258,6 @@
    "id": "math.divide-meaning",
    "name": "What ÷ means",
    "can": "Explain 56 ÷ 8 as sharing or making groups",
-   "about": 8,
    "standard": "3.OA.2",
    "needs": [
     "math.multiply-meaning"
@@ -284,7 +267,6 @@
    "id": "math.times-tables",
    "name": "Times tables",
    "can": "Know the times tables up to 10 × 10",
-   "about": 8.5,
    "standard": "3.OA.7",
    "needs": [
     "math.divide-meaning"
@@ -294,7 +276,6 @@
    "id": "math.area",
    "name": "Area",
    "can": "Find a rectangle's area by multiplying its sides",
-   "about": 8.5,
    "standard": "3.MD.7",
    "needs": [
     "math.multiply-meaning",
@@ -308,7 +289,6 @@
    "id": "math.fraction-meaning",
    "name": "What a fraction means",
    "can": "Explain 3/4 as three parts of size one fourth",
-   "about": 8,
    "standard": "3.NF.1",
    "needs": [
     "math.halves-fourths"
@@ -318,7 +298,6 @@
    "id": "math.fraction-line",
    "name": "Fractions on a line",
    "can": "Place a fraction on a number line",
-   "about": 8.5,
    "standard": "3.NF.2",
    "needs": [
     "math.fraction-meaning",
@@ -329,7 +308,6 @@
    "id": "math.word-problems-2",
    "name": "Two-step problems",
    "can": "Solve two-step word problems with any operation",
-   "about": 8.5,
    "standard": "3.OA.8",
    "needs": [
     "math.word-problems-1",
@@ -342,7 +320,6 @@
    "id": "math.equal-fractions",
    "name": "Equal fractions",
    "can": "Explain why 1/2 and 2/4 are the same amount",
-   "about": 9,
    "standard": "4.NF.1",
    "needs": [
     "math.fraction-line",
@@ -353,7 +330,6 @@
    "id": "math.big-numbers",
    "name": "Place value",
    "can": "Say how each place is ten times the one to its right",
-   "about": 9,
    "standard": "4.NBT.1",
    "needs": [
     "math.hundreds",
@@ -364,7 +340,6 @@
    "id": "math.big-multiply",
    "name": "Multiply big numbers",
    "can": "Multiply two two-digit numbers",
-   "about": 9.5,
    "standard": "4.NBT.5",
    "needs": [
     "math.times-tables",
@@ -376,7 +351,6 @@
    "id": "math.long-division",
    "name": "Divide big numbers",
    "can": "Divide up to four digits by one digit, with remainders",
-   "about": 9.5,
    "standard": "4.NBT.6",
    "needs": [
     "math.times-tables",
@@ -388,7 +362,6 @@
    "id": "math.factors",
    "name": "Factors and multiples",
    "can": "Find the factor pairs of a number up to 100",
-   "about": 9,
    "standard": "4.OA.4",
    "needs": [
     "math.times-tables"
@@ -398,7 +371,6 @@
    "id": "math.add-like-fractions",
    "name": "Add like fractions",
    "can": "Add and subtract fractions with the same bottom number",
-   "about": 9,
    "standard": "4.NF.3",
    "needs": [
     "math.fraction-line",
@@ -409,7 +381,6 @@
    "id": "math.decimals",
    "name": "Decimals",
    "can": "Write tenths and hundredths as decimals",
-   "about": 9.5,
    "standard": "4.NF.6",
    "needs": [
     "math.equal-fractions",
@@ -420,7 +391,6 @@
    "id": "math.add-unlike-fractions",
    "name": "Add unlike fractions",
    "can": "Add and subtract fractions with different bottom numbers",
-   "about": 10,
    "standard": "5.NF.1",
    "needs": [
     "math.add-like-fractions",
@@ -432,7 +402,6 @@
    "id": "math.multiply-fractions",
    "name": "Multiply fractions",
    "can": "Multiply a fraction by a fraction",
-   "about": 10,
    "standard": "5.NF.4",
    "needs": [
     "math.equal-fractions",
@@ -443,7 +412,6 @@
    "id": "math.divide-fractions",
    "name": "Divide with fractions",
    "can": "Divide a unit fraction by a whole number, and the reverse",
-   "about": 10.5,
    "standard": "5.NF.7",
    "needs": [
     "math.multiply-fractions"
@@ -453,7 +421,6 @@
    "id": "math.decimal-math",
    "name": "Decimal math",
    "can": "Add, subtract, multiply and divide decimals to hundredths",
-   "about": 10.5,
    "standard": "5.NBT.7",
    "needs": [
     "math.decimals",
@@ -465,7 +432,6 @@
    "id": "math.volume",
    "name": "Volume",
    "can": "Find the volume of a box",
-   "about": 10,
    "standard": "5.MD.5",
    "needs": [
     "math.area"
@@ -475,7 +441,6 @@
    "id": "math.graph-points",
    "name": "Graph points",
    "can": "Plot points on a grid with two number lines",
-   "about": 10.5,
    "standard": "5.G.1",
    "needs": [
     "math.fraction-line"
