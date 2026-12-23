@@ -19,6 +19,7 @@ header button,header input{min-height:40px;border:1px solid var(--line);border-r
 .node.faint{background:#f3f4f7;color:#7b8492}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 path{fill:none;stroke:#a9b0bc;stroke-width:1.4}
+.over .node{font-size:12px;padding:1px 4px}
 .over path{stroke:#c9ced7;stroke-width:1.1}path.lit,path.run{stroke:var(--ink);stroke-width:3}
 #panel{border-left:1px solid var(--line);overflow-y:auto;padding:16px 18px;display:grid;gap:10px;align-content:start;min-width:0}
 #panel h2{margin:0;font-size:1.25rem;line-height:1.25}#panel h3{margin:10px 0 0;font-size:15px}#panel p{margin:0}.dim{color:var(--dim);font-size:15px}

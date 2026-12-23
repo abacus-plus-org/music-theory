@@ -26,7 +26,7 @@ const node = (s, x, y, w, h, extra = "") => el("button", {
 
 /* ---------- everything: grades down the page, a lane for each subject ---------- */
 function drawAll() {
-  const W = 88, H = 38, SX = 92, SY = 50, HEAD = 40;
+  const W = 88, H = 46, SX = 92, SY = 56, HEAD = 40;
   const slots = { think: 1, reading: 3, writing: 2, math: 4, music: 3 };
   const lanes = {}, at = new Map(), bands = [];
   let left = 8;
