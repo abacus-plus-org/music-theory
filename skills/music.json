@@ -1,0 +1,163 @@
+{
+ "subject": "music",
+ "skills": [
+  {
+   "id": "music.move-to-music",
+   "can": "Move when music plays",
+   "about": 1.5,
+   "needs": [],
+   "helps": [
+    "music.stop-go",
+    "music.steady-beat"
+   ]
+  },
+  {
+   "id": "music.stop-go",
+   "can": "Stop when the music stops",
+   "about": 2,
+   "needs": [
+    "music.move-to-music"
+   ]
+  },
+  {
+   "id": "music.loud-quiet",
+   "can": "Play loud and quiet on purpose",
+   "about": 2,
+   "needs": []
+  },
+  {
+   "id": "music.fast-slow",
+   "can": "Move fast and slow on purpose",
+   "about": 2.5,
+   "needs": [
+    "music.move-to-music"
+   ],
+   "helps": [
+    "music.long-short-notes"
+   ]
+  },
+  {
+   "id": "music.one-finger",
+   "can": "Press one piano key at a time with one finger",
+   "about": 3,
+   "needs": [],
+   "helps": [
+    "music.find-c"
+   ]
+  },
+  {
+   "id": "music.high-low",
+   "can": "Say which sound is high and which is low",
+   "about": 3.5,
+   "needs": [],
+   "helps": [
+    "music.up-down-staff"
+   ]
+  },
+  {
+   "id": "music.copy-rhythm",
+   "can": "Clap back a short rhythm",
+   "about": 3.5,
+   "needs": [
+    "think.copy-action"
+   ],
+   "helps": [
+    "music.steady-beat"
+   ]
+  },
+  {
+   "id": "music.steady-beat",
+   "can": "Clap eight steady beats",
+   "about": 4,
+   "needs": [
+    "music.stop-go"
+   ],
+   "helps": [
+    "math.count-things-5"
+   ]
+  },
+  {
+   "id": "music.count-beats-4",
+   "can": "Count 1, 2, 3, 4 over and over with a beat",
+   "about": 4.5,
+   "needs": [
+    "music.steady-beat",
+    "math.say-to-5"
+   ]
+  },
+  {
+   "id": "music.black-key-groups",
+   "can": "Find the groups of two and three black keys",
+   "about": 4,
+   "needs": [
+    "music.one-finger",
+    "math.count-things-5"
+   ]
+  },
+  {
+   "id": "music.find-c",
+   "can": "Find every C",
+   "about": 4.5,
+   "needs": [
+    "music.black-key-groups",
+    "letters.name-a-g"
+   ]
+  },
+  {
+   "id": "music.name-white-keys",
+   "can": "Find any white key by its letter",
+   "about": 5,
+   "needs": [
+    "music.find-c",
+    "letters.order-a-g"
+   ]
+  },
+  {
+   "id": "music.up-down-staff",
+   "can": "Say whether notes go up or down on the staff",
+   "about": 5,
+   "needs": [
+    "music.high-low"
+   ]
+  },
+  {
+   "id": "music.line-space",
+   "can": "Say whether a note is on a line or in a space",
+   "about": 5,
+   "needs": []
+  },
+  {
+   "id": "music.read-c-g",
+   "can": "Read and play middle C to G",
+   "about": 5.5,
+   "needs": [
+    "music.name-white-keys",
+    "music.up-down-staff",
+    "music.line-space"
+   ]
+  },
+  {
+   "id": "music.long-short-notes",
+   "can": "Play one-beat and two-beat notes",
+   "about": 5.5,
+   "needs": [
+    "music.count-beats-4"
+   ],
+   "helps": [
+    "math.two-equal-parts"
+   ]
+  },
+  {
+   "id": "music.fill-four-beats",
+   "can": "Make four beats from long and short notes",
+   "about": 6,
+   "needs": [
+    "music.long-short-notes",
+    "math.add-to-5"
+   ],
+   "helps": [
+    "math.add-to-5"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "subject": "math",
+ "skills": [
+  {
+   "id": "math.give-one-or-two",
+   "can": "Hand over one thing or two when asked",
+   "about": 2,
+   "needs": []
+  },
+  {
+   "id": "math.say-to-5",
+   "can": "Say the numbers 1 to 5 in order",
+   "about": 2.5,
+   "needs": []
+  },
+  {
+   "id": "math.more-fewer",
+   "can": "Point to the group that has more",
+   "about": 3,
+   "needs": [],
+   "helps": [
+    "math.add-to-5"
+   ]
+  },
+  {
+   "id": "math.count-things-5",
+   "can": "Count up to five things, touching each once",
+   "about": 3.5,
+   "needs": [
+    "math.say-to-5"
+   ],
+   "helps": [
+    "music.steady-beat"
+   ]
+  },
+  {
+   "id": "math.add-to-5",
+   "can": "Put two small groups together and say how many",
+   "about": 5,
+   "needs": [
+    "math.count-things-5"
+   ]
+  },
+  {
+   "id": "math.two-equal-parts",
+   "can": "Share something into two equal parts",
+   "about": 5,
+   "needs": [
+    "math.count-things-5"
+   ],
+   "helps": [
+    "music.long-short-notes"
+   ]
+  }
+ ]
+}

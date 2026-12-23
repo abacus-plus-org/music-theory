@@ -1,0 +1,35 @@
+{
+ "subject": "think",
+ "skills": [
+  {
+   "id": "think.copy-action",
+   "can": "Copy one simple action",
+   "about": 1.5,
+   "needs": [],
+   "helps": [
+    "music.copy-rhythm"
+   ]
+  },
+  {
+   "id": "think.match-same",
+   "can": "Find the one that's the same",
+   "about": 2,
+   "needs": [],
+   "helps": [
+    "letters.match-shapes"
+   ]
+  },
+  {
+   "id": "think.repeat-pattern",
+   "can": "Continue a pattern of two things",
+   "about": 4,
+   "needs": [
+    "think.match-same"
+   ],
+   "helps": [
+    "music.black-key-groups",
+    "music.steady-beat"
+   ]
+  }
+ ]
+}

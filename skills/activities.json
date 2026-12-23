@@ -1,0 +1,210 @@
+{
+ "activities": [
+  {
+   "skill": "think.copy-action",
+   "kind": "together",
+   "do": "Pat your knees, then wait.",
+   "look_for": "Pats their own knees without help."
+  },
+  {
+   "skill": "think.match-same",
+   "kind": "together",
+   "do": "Put out a sock, a spoon and a cup. Hold up another spoon.",
+   "look_for": "Picks the spoon."
+  },
+  {
+   "skill": "think.repeat-pattern",
+   "kind": "together",
+   "do": "Lay out red, blue, red, blue. Ask what comes next.",
+   "look_for": "Adds red, then blue."
+  },
+  {
+   "skill": "letters.sing-alphabet",
+   "kind": "together",
+   "do": "Sing it together, then stop partway.",
+   "look_for": "Keeps going with the next few letters."
+  },
+  {
+   "skill": "letters.match-shapes",
+   "kind": "together",
+   "do": "Put out A, B and C cards. Hand over another B.",
+   "look_for": "Puts B on B."
+  },
+  {
+   "skill": "letters.name-a-g",
+   "kind": "together",
+   "do": "Show A to G cards, shuffled.",
+   "look_for": "Names all seven."
+  },
+  {
+   "skill": "letters.order-a-g",
+   "kind": "together",
+   "do": "Hand over shuffled A to G cards.",
+   "look_for": "Lines them up without help."
+  },
+  {
+   "skill": "math.give-one-or-two",
+   "kind": "together",
+   "do": "Put out five blocks. Ask for one, then for two.",
+   "look_for": "Gives the number asked for, both times."
+  },
+  {
+   "skill": "math.say-to-5",
+   "kind": "together",
+   "do": "Climb stairs and count aloud. Pause for them to go on.",
+   "look_for": "Says 1 to 5 without skipping."
+  },
+  {
+   "skill": "math.more-fewer",
+   "kind": "together",
+   "do": "Make a pile of two crackers and a pile of five.",
+   "look_for": "Points to the bigger pile, whichever side it's on."
+  },
+  {
+   "skill": "math.count-things-5",
+   "kind": "together",
+   "do": "Line up four toys. Ask how many.",
+   "look_for": "Touches each once and says four at the end."
+  },
+  {
+   "skill": "math.add-to-5",
+   "kind": "together",
+   "do": "Two blocks here, three there. How many altogether?",
+   "look_for": "Says five."
+  },
+  {
+   "skill": "math.two-equal-parts",
+   "kind": "together",
+   "do": "Hand over six crackers to share between two plates.",
+   "look_for": "Puts three on each and can say they're the same."
+  },
+  {
+   "skill": "music.move-to-music",
+   "kind": "together",
+   "do": "Play a lively song.",
+   "look_for": "Bounces, sways or claps."
+  },
+  {
+   "skill": "music.stop-go",
+   "kind": "together",
+   "do": "Dance together and pause the song.",
+   "look_for": "Freezes within a moment or two."
+  },
+  {
+   "skill": "music.loud-quiet",
+   "kind": "together",
+   "do": "Hand over a drum. Ask for loud, then for mouse-quiet.",
+   "look_for": "Clearly changes how hard they hit."
+  },
+  {
+   "skill": "music.fast-slow",
+   "kind": "together",
+   "do": "Walk like a turtle, then run like a rabbit, to matching music.",
+   "look_for": "Changes speed when the music does."
+  },
+  {
+   "skill": "music.one-finger",
+   "kind": "together",
+   "do": "Show one finger pressing one key. Let them try.",
+   "look_for": "Presses single keys instead of slapping several."
+  },
+  {
+   "skill": "music.high-low",
+   "kind": "together",
+   "do": "Play a very low key and a very high one. Bear or bird?",
+   "look_for": "Right four times out of five with eyes away from the keys."
+  },
+  {
+   "skill": "music.copy-rhythm",
+   "kind": "together",
+   "do": "Clap three times: long, short, short.",
+   "look_for": "Claps it back so you'd recognize it."
+  },
+  {
+   "skill": "music.steady-beat",
+   "kind": "together",
+   "do": "Clap along to a slow song together, then drop out.",
+   "look_for": "Keeps going for eight claps without rushing much."
+  },
+  {
+   "skill": "music.count-beats-4",
+   "kind": "together",
+   "do": "Clap and count to four, starting again at one each time.",
+   "look_for": "Gets back to one three times without stopping."
+  },
+  {
+   "skill": "music.black-key-groups",
+   "kind": "together",
+   "do": "Ask for a group of two, then a group of three.",
+   "look_for": "Finds each group in two different places."
+  },
+  {
+   "skill": "music.find-c",
+   "kind": "together",
+   "do": "C sits just left of two black keys. Ask for all of them.",
+   "look_for": "Finds every C on the keyboard."
+  },
+  {
+   "skill": "music.name-white-keys",
+   "kind": "together",
+   "do": "Call out letters in any order.",
+   "look_for": "Finds seven different letters."
+  },
+  {
+   "skill": "music.name-white-keys",
+   "kind": "app",
+   "app": "music-theory",
+   "exercise": "build-note",
+   "level": 1,
+   "pass": {
+    "right": 9,
+    "of": 10
+   },
+   "ready": false,
+   "todo": "Needs spoken instructions for children who can't read yet."
+  },
+  {
+   "skill": "music.up-down-staff",
+   "kind": "together",
+   "do": "Draw two notes on five lines. Going up or down?",
+   "look_for": "Right four times out of five."
+  },
+  {
+   "skill": "music.line-space",
+   "kind": "together",
+   "do": "Draw notes on big staff lines on the floor or on paper.",
+   "look_for": "Right eight times out of ten."
+  },
+  {
+   "skill": "music.read-c-g",
+   "kind": "together",
+   "do": "Show one note at a time.",
+   "look_for": "Plays nine of ten."
+  },
+  {
+   "skill": "music.read-c-g",
+   "kind": "app",
+   "app": "music-theory",
+   "exercise": "read-note",
+   "level": 1,
+   "pass": {
+    "right": 9,
+    "of": 10
+   },
+   "ready": false,
+   "todo": "Needs spoken instructions for children who can't read yet."
+  },
+  {
+   "skill": "music.long-short-notes",
+   "kind": "together",
+   "do": "Show a one-beat note and a two-beat note. Count while they play.",
+   "look_for": "Holds the long one for both counts."
+  },
+  {
+   "skill": "music.fill-four-beats",
+   "kind": "together",
+   "do": "Hand over note cards worth one and two. Ask for exactly four beats.",
+   "look_for": "Finds two different ways."
+  }
+ ]
+}
