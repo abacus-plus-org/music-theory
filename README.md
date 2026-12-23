@@ -1,5 +1,9 @@
 # Music Theory
 
+**Start with [`addon/`](addon/):** it lets you answer musictheory.net's own exercises on a MIDI keyboard. It presses that site's buttons for you and contains none of its code. Install steps are in `addon/index.html`. After editing `input/` or `addon/src/`, run `python3 addon/build.py`. On Linux machines that need the MIDI bridge, start it with `--allow-origin https://www.musictheory.net`.
+
+The rest of this README covers the earlier standalone app.
+
 A music theory curriculum you answer by playing. The first unit teaches the treble staff from middle C to top G, on a MIDI keyboard or the on-screen keys.
 
 Each step has four parts: **Learn** (short pages, each answered by playing), **Practice** (asks more often for the notes you miss), **Play a tune** (the new notes in real music) and **Check** (11 of 12 opens the next step). A short review comes back two days after a passed check, then at longer gaps.

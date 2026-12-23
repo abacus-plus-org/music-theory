@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "MIDI answers for musictheory.net",
+  "version": "0.1.0",
+  "description": "Answer musictheory.net exercises on your MIDI keyboard. Not affiliated with musictheory.net.",
+  "content_scripts": [
+    { "matches": ["https://www.musictheory.net/exercises/*", "https://musictheory.net/exercises/*"], "js": ["midi-answers.js"], "run_at": "document_idle", "world": "MAIN" }
+  ]
+}
