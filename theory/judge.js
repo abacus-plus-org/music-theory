@@ -1,19 +1,19 @@
-// Decides whether what's being played is the answer. Octave never matters by itself;
+// Decides whether what's being played is the answer. Octave doesn't matter unless asked to;
 // shape does: what's lowest in a chord, which way an interval goes.
 //
 // createJudge({ mode: "sequence" | "interval" | "chord", notes: ["C4", ...] })
 // down/up return { status: "progress" | "right" | "wrong" | "hint", matched: [indexes], hint? }
 import { midiOf, say } from "./music.js";
 
-const mod = (n) => ((n % 12) + 12) % 12;
+const pitchClass = (n) => ((n % 12) + 12) % 12, exactly = (n) => n;
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 
-export function createJudge({ mode, notes }) {
+export function createJudge({ mode, notes }, { octave = "any" } = {}) {
   const want = notes.map(midiOf);
-  return { sequence, interval, chord }[mode](notes, want);
+  return { sequence, interval, chord }[mode](notes, want, octave === "exact" ? exactly : pitchClass);
 }
 
-function sequence(notes, want) {
+function sequence(notes, want, mod) {
   let at = 0;
   return {
     down(n) {
@@ -26,7 +26,7 @@ function sequence(notes, want) {
 }
 
 // Two notes, together or one after the other, in either order.
-function interval(notes, want) {
+function interval(notes, want, mod) {
   const gap = want[1] - want[0];
   let first = null;
   return {
@@ -52,7 +52,7 @@ function interval(notes, want) {
 }
 
 // All held at once.
-function chord(notes, want) {
+function chord(notes, want, mod) {
   const held = new Set();
   const check = () => {
     const pcs = new Set([...held].map(mod));

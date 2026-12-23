@@ -116,6 +116,32 @@ const tests = {
     await shot(page, "embed");
     assert.deepEqual(page.errors, []);
   },
+  async "developer panel: live options, A/B, level"() {
+    const page = await open("#build-chord");
+    const keys = () => page.evaluate(() => getComputedStyle(mx.keys.root).opacity);
+    await page.waitForTimeout(350);
+    assert.equal(await keys(), "0");
+    await page.keyboard.press("`");
+    await page.keyboard.press("b");
+    const ask = await page.evaluate(() => mx.ask.textContent);
+    await page.getByLabel("On-screen piano").selectOption("always");
+    await page.waitForTimeout(350);
+    assert.equal(await keys(), "1");
+    await shot(page, "dev");
+    await page.keyboard.press("a");
+    await page.waitForTimeout(350);
+    assert.equal(await keys(), "0");
+    assert.equal(await page.evaluate(() => mx.ask.textContent), ask, "switching changed the question");
+    await page.getByLabel("Level", { exact: true }).selectOption("5");
+    assert.equal(await page.evaluate(() => mx.progress.level), 5);
+    await page.getByLabel("Octave").selectOption("exact");
+    await page.keyboard.press("n");
+    assert.equal((await answer(page)).done, false, "an octave low should not count now");
+    assert.deepEqual(page.errors, []);
+    const phone = await open("", { size: { width: 360, height: 740 } });
+    await phone.click(".dev-tab");
+    await shot(phone, "dev-phone");
+  },
   async "layout fits everywhere"() {
     for (const [name, size] of [["desktop", { width: 1280, height: 800 }], ["portrait", { width: 360, height: 740 }], ["landscape", { width: 740, height: 340 }]]) for (const midi of [true, false]) {
       const page = await open("", { size, touch: name !== "desktop", permission: midi ? "granted" : "prompt" });

@@ -18,9 +18,10 @@ import { sharedMidi } from "../input/shared.js";
 import { createJudge } from "../theory/judge.js";
 import { emptyProgress, picker, update, median } from "../theory/adapt.js";
 import { parse, midiOf, midiName, spell, say } from "../theory/music.js";
+import { options, changes } from "./options.js";
 import { byId } from "../exercises/index.js";
 
-const SLIP_MS = 90;       // in a chord, a brushed key let go this fast isn't a mistake
+const TAP_TIP = "Tap each key. It stays down until you tap it again.";
 const STUCK_MS = 8000;
 const KEY = "music-exercise.";
 export const localStore = {
@@ -58,6 +59,7 @@ export class MusicExercise extends HTMLElement {
     this.onDown = (e) => this.down(e.detail.note, e.detail.velocity, true);
     this.onUp = (e) => this.up(e.detail.note);
     this.onConnection = () => this.drawConnection();
+    this.onOptions = () => this.applyOptions();
     this.sizer = new ResizeObserver(([entry]) => this.keys.resize(entry.contentRect.width < 560 ? 12 : 15));
   }
 
@@ -65,15 +67,18 @@ export class MusicExercise extends HTMLElement {
     this.midi.addEventListener("noteon", this.onDown);
     this.midi.addEventListener("noteoff", this.onUp);
     this.midi.addEventListener("connection", this.onConnection);
+    changes.addEventListener("change", this.onOptions);
     this.keys.connect();
     this.sizer.observe(this);
     this.drawConnection();
     this.restart();
+    this.applyOptions();
   }
   disconnectedCallback() {
     this.midi.removeEventListener("noteon", this.onDown);
     this.midi.removeEventListener("noteoff", this.onUp);
     this.midi.removeEventListener("connection", this.onConnection);
+    changes.removeEventListener("change", this.onOptions);
     this.keys.disconnect();
     this.sizer.disconnect();
     this.clearTimers();
@@ -85,6 +90,21 @@ export class MusicExercise extends HTMLElement {
 
   after(ms, fn) { const t = setTimeout(() => { this.timers.delete(t); fn(); }, ms); this.timers.add(t); }
   clearTimers() { this.timers.forEach(clearTimeout); this.timers.clear(); }
+
+  // Takes effect at once, without disturbing the question on screen.
+  applyOptions() {
+    this.root.dataset.keys = options.keys;
+    this.root.style.setProperty("--staff-size", options.staffSize);
+    this.root.style.setProperty("--text-size", options.textSize);
+    if (!this.q) return;
+    this.offerHelp();
+    if (this.done) this.say(options.answer ? this.q.answer : "", "good");
+    this.draw();
+  }
+  offerHelp() {
+    const { help } = options, missed = this.misses > 0;
+    this.showButton.hidden = this.done || this.helped || !(help === "always" || (help !== "never" && missed) || (help === "stuck" && this.stuck));
+  }
 
   /* ---------- level and score ---------- */
   restart() {
@@ -118,6 +138,7 @@ export class MusicExercise extends HTMLElement {
     this.chip.title = long;
     this.chip.className = "chip " + this.midi.status;
     this.root.classList.toggle("has-midi", this.midi.status === "connected");
+    if (this.midi.status === "connected" && this.message.textContent === TAP_TIP) this.say("");
     if (["denied", "error", "insecure"].includes(this.midi.status)) this.say(long);
   }
   say(text, kind = "") { this.message.textContent = text; this.message.className = "message " + kind; }
@@ -132,19 +153,20 @@ export class MusicExercise extends HTMLElement {
     const level = this.exercise.levels[this.progress.level];
     const q = (this.q = this.exercise.make(level, { pick: picker(this.progress, this.last), random: Math.random }));
     this.last = q.item;
-    this.judge = createJudge(q.expect);
-    Object.assign(this, { matched: [], stray: null, misses: 0, helped: false, done: false, heard: false, shownAt: performance.now() });
+    this.judge = createJudge(q.expect, options);
+    Object.assign(this, { matched: [], stray: null, misses: 0, helped: false, done: false, stuck: false, heard: false, shownAt: performance.now() });
     this.keys.latch = q.expect.mode === "chord";
     this.ask.textContent = q.ask;
     this.hearButton.hidden = !q.hear;
     // Help stays out of the way until it looks wanted.
-    this.showButton.hidden = true;
     this.root.classList.remove("helping");
-    this.after(STUCK_MS, () => { if (!this.done) this.showButton.hidden = false; });
-    this.say(this.note || (this.keys.latch && this.midi.status !== "connected" ? "Tap each key. It stays down until you tap it again." : ""), this.note ? "good" : "");
+    this.offerHelp();
+    this.after(STUCK_MS, () => { this.stuck = true; this.offerHelp(); });
+    this.say(this.note || (this.keys.latch && this.midi.status !== "connected" ? TAP_TIP : ""), this.note ? "good" : "");
     this.note = "";
     this.drawTally();
     this.draw();
+    this.emit("question", { item: q.item, level: this.progress.level + 1 });
     if (q.hear) this.hear(true);
   }
 
@@ -163,7 +185,7 @@ export class MusicExercise extends HTMLElement {
     if (!this.q || (fromMidi && !this.active())) return;
     this.sound.stop();
     this.held.add(n);
-    this.sound.on(n, velocity);
+    if (options.sound) this.sound.on(n, velocity);
     this.keys.reveal(n);
     this.keys.mark(n, "down");
     if (this.done) return;
@@ -189,7 +211,7 @@ export class MusicExercise extends HTMLElement {
     this.matched = r.matched;
     if (r.status === "wrong") {
       const q = this.q;
-      if (q.expect.mode === "chord") this.after(SLIP_MS, () => { if (q === this.q && !this.done && this.held.has(n)) this.miss(n); });
+      if (q.expect.mode === "chord") this.after(options.slip, () => { if (q === this.q && !this.done && this.held.has(n)) this.miss(n); });
       else this.miss(n);
     } else if (r.status === "right") this.right(n);
     else {
@@ -213,7 +235,7 @@ export class MusicExercise extends HTMLElement {
   }
   miss(n) {
     this.misses++;
-    this.showButton.hidden = false;
+    this.offerHelp();
     const wrote = (this.stray = this.spellNear(n, this.target()));
     this.keys.mark(n, "bad");
     const { mode, notes } = this.q.expect;
@@ -223,7 +245,7 @@ export class MusicExercise extends HTMLElement {
   }
   showMe() {
     this.helped = true;
-    this.showButton.hidden = true;
+    this.offerHelp();
     this.root.classList.add("helping");
     const { mode, notes } = this.q.expect;
     this.stray = null;
@@ -238,11 +260,11 @@ export class MusicExercise extends HTMLElement {
     this.stray = null;
     this.keys.mark(n, "good");
     this.keys.hint(null);
-    this.say(q.answer, "good");
-    this.showButton.hidden = true;
+    this.say(options.answer ? q.answer : "", "good");
+    this.offerHelp();
     this.session.asked++;
     if (firstTry) { this.session.right++; this.session.times.push(ms); }
-    const { progress, change } = update(this.progress, { item: q.item, firstTry, ms }, this.exercise.levels.length);
+    const { progress, change } = update(this.progress, { item: q.item, firstTry, ms }, this.exercise.levels.length, options);
     const level = this.progress.level;
     this.progress = progress;
     this.store.set(this.exercise.id, progress);
@@ -250,8 +272,8 @@ export class MusicExercise extends HTMLElement {
     this.drawTally();
     this.emit("answer", { item: q.item, level: level + 1, firstTry, ms: Math.round(ms) });
     const goal = Number(this.getAttribute("goal"));
-    const pause = q.expect.notes.length === 1 && this.exercise.group !== "Hear" ? 550 : 1300;
-    this.after(pause, () => (goal && this.session.asked >= goal ? this.finish() : this.next()));
+    const pause = q.expect.notes.length === 1 && this.exercise.group !== "Hear" ? 550 : 1300; // times options.pause
+    this.after(pause * options.pause, () => (goal && this.session.asked >= goal ? this.finish() : this.next()));
   }
   finish() {
     const { asked, right, times } = this.session, m = median(times);
@@ -275,7 +297,7 @@ export class MusicExercise extends HTMLElement {
     const mine = mode === "chord" ? [cells.filter(Boolean)] : cells.map((c) => (c ? [c] : []));
     const columns = [...(staff.example ? [...staff.example.map((name) => [{ name }]), "|"] : []), ...mine];
     const slots = columns.length + 1; // the last one is for a wrong note
-    if (this.stray) columns.push([{ name: this.stray, state: "bad" }]);
+    if (this.stray && options.stray) columns.push([{ name: this.stray, state: "bad" }]);
     const shown = [...(staff.example || []), ...(staff.show ? notes : [])];
     this.paper.replaceChildren(drawStaff({ clef: staff.clef, key: staff.key, columns, slots, range: [...notes, ...(staff.example || [])],
       label: `${staff.clef} staff${staff.key !== undefined ? ` with ${Math.abs(staff.key)} ${staff.key < 0 ? "flats" : "sharps"}` : ""}${shown.length ? " with notes to read" : ""}` }));

@@ -27,7 +27,7 @@ export function picker(progress, last, random = Math.random) {
 }
 
 // Returns { progress, change }: change is 1 for a harder level, -1 for an easier one, else 0.
-export function update(progress, { item, firstTry, ms }, levels) {
+export function update(progress, { item, firstTry, ms }, levels, { up = 4 } = {}) {
   const p = structuredClone(progress);
   const it = p.items[item] || { asked: 0, right: 0, streak: 0, ms: 0 };
   it.asked++; p.answered++; p.since++;
@@ -36,11 +36,11 @@ export function update(progress, { item, firstTry, ms }, levels) {
     if (ms < 30000) it.ms = Math.round(it.ms ? it.ms * 0.6 + ms * 0.4 : ms); // longer is a break, not an answer
   } else it.streak = 0;
   p.items[item] = it;
-  p.recent = [...p.recent, firstTry ? 1 : 0].slice(-8);
+  p.recent = [...p.recent, firstTry ? 1 : 0].slice(-10);
   let change = 0;
   if (p.auto) {
     const sum = (n) => p.recent.slice(-n).reduce((a, b) => a + b, 0);
-    if (((p.since >= 4 && sum(4) === 4) || (p.since >= 8 && sum(8) >= 7)) && p.level < levels - 1) change = 1;
+    if (((p.since >= up && sum(up) === up) || (up < 8 && p.since >= 8 && sum(8) >= 7)) && p.level < levels - 1) change = 1;
     else if (p.since >= 6 && sum(6) <= 2 && p.level > 0) change = -1;
     if (change) { p.level += change; p.since = 0; p.recent = []; }
   }

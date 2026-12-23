@@ -26,6 +26,10 @@ If a Linux browser can't open MIDI at all, run `python3 tools/midi-bridge.py` as
 
 See `examples/embed.html` for a working lesson page.
 
+## Compare ideas while playing
+
+The **Dev** button (or the `` ` `` key) opens a panel that changes behavior live. It keeps two setups: press **A** or **B** to flip between them mid-question, and **N** for the next question. Settings that differ are highlighted. The options and their defaults are in `ui/options.js`. To ship without the panel, delete its line in `index.html`.
+
 ## Add an exercise
 
 Add one entry to `exercises/index.js`. It lists its levels and returns a question: what to ask, what to show or play, and which notes answer it. The staff, sound, MIDI, judging, hints, levels and scoring come with it, and the tests pick it up automatically.

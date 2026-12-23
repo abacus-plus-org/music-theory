@@ -16,14 +16,14 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqh; padding: 0 16px 8px; text-align: center; }
-h2 { margin: 0; font-size: clamp(1.5rem, 5.6cqmin, 3rem); font-weight: 650; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
-.paper { flex: 0 1 50cqh; min-height: 90px; width: 100%; display: flex; justify-content: center; }
+h2 { margin: 0; font-size: calc(clamp(1.5rem, 5.6cqmin, 3rem) * var(--text-size, 1)); font-weight: 650; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+.paper { flex: 0 1 calc(50cqh * var(--staff-size, 1)); min-height: 90px; width: 100%; display: flex; justify-content: center; }
 .staff { display: block; height: 100%; width: 100%; max-width: 860px; }
 .staff .ink { fill: var(--ink); } .staff .rule { stroke: var(--ink); } .staff > .rule { stroke: #8b929c; }
 .good .ink { fill: var(--good); } .good .rule { stroke: var(--good); }
 .bad .ink { fill: var(--bad); } .bad .rule { stroke: var(--bad); }
 .hint .ink { fill: var(--hint); } .hint .rule { stroke: var(--hint); }
-.message { margin: 0; min-height: 1.45em; font-size: 1.1rem; color: var(--dim); text-wrap: balance; }
+.message { margin: 0; min-height: 1.45em; font-size: calc(1.1rem * var(--text-size, 1)); color: var(--dim); text-wrap: balance; }
 .message.good { color: var(--good); font-weight: 600; } .message.bad { color: var(--bad); } .message.hint { color: var(--hint); }
 .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 44px; }
 .buttons button { min-height: 44px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; }
@@ -32,8 +32,8 @@ h2 { margin: 0; font-size: clamp(1.5rem, 5.6cqmin, 3rem); font-weight: 650; line
 
 .keys { position: relative; flex: none; height: clamp(90px, 24cqh, 190px); margin: 0 8px 8px; touch-action: none; user-select: none; -webkit-user-select: none; }
 /* With a real keyboard under your hands, the drawn one only appears to help. */
-.has-midi .keys { height: clamp(64px, 15cqh, 120px); opacity: 0; pointer-events: none; transition: opacity .25s; }
-.has-midi.helping .keys { opacity: 1; }
+.has-midi .keys { height: clamp(64px, 15cqh, 120px); transition: opacity .25s; }
+.has-midi[data-keys="help"]:not(.helping) .keys, [data-keys="never"] .keys { opacity: 0; pointer-events: none; }
 .key { position: absolute; top: 0; height: 100%; padding: 0 0 6px; display: flex; align-items: flex-end; justify-content: center; border: 1px solid #191c22; border-radius: 0 0 6px 6px; background: #fff; color: #5c6470; font-size: 13px; cursor: pointer; }
 .key.black { height: 61%; z-index: 1; background: #191c22; color: #fff; }
 .key.down { background: #b9c6f5; } .key.black.down { background: #5570d6; }
@@ -44,13 +44,13 @@ h2 { margin: 0; font-size: clamp(1.5rem, 5.6cqmin, 3rem); font-weight: 650; line
 @container (max-width: 560px) {
   .bar { flex-wrap: wrap; gap: 6px 10px; padding: 8px 10px 4px; }
   .stage { padding-inline: 8px; }
-  .paper { flex-basis: 34cqh; }
+  .paper { flex-basis: calc(34cqh * var(--staff-size, 1)); }
 }
 /* Short and wide, like a phone on its side: staff on the left, words on the right. */
 @container (max-height: 420px) and (min-width: 561px) {
   .bar { padding-block: 4px; }
   .stage { display: grid; grid-template: "p a" auto "p m" auto "p b" auto / 1.25fr 1fr; align-content: center; justify-items: start; gap: 4px 16px; text-align: left; padding-bottom: 4px; }
-  .paper { grid-area: p; height: 42cqh; align-self: center; } h2 { grid-area: a; } .message { grid-area: m; } .buttons { grid-area: b; justify-content: flex-start; }
+  .paper { grid-area: p; height: calc(42cqh * var(--staff-size, 1)); align-self: center; } h2 { grid-area: a; } .message { grid-area: m; } .buttons { grid-area: b; justify-content: flex-start; }
   h2 { font-size: 1.15rem; } .message { font-size: 1rem; line-height: 1.25; }
   .buttons { flex-wrap: nowrap; gap: 6px; min-height: 40px; } .buttons button { min-height: 40px; padding: 4px 10px; white-space: nowrap; font-size: 15px; }
   .keys, .has-midi .keys { height: 74px; margin-bottom: 4px; }
