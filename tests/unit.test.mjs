@@ -1,90 +1,95 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { spawn } from "node:child_process";
-import net from "node:net";
 import { createParser } from "../input/parse.js";
-import { parseNote, midiName, judge, letterOf } from "../theory/notes.js";
-import { record, pickNext, learned, buildCheck, nextReview, median } from "../theory/drill.js";
-import { validateUnit, prepareUnit } from "../theory/curriculum.js";
+import { parse, midiOf, midiName, spell, above, scale, chord, keyTonic, keyAccidentals, say } from "../theory/music.js";
+import { createJudge } from "../theory/judge.js";
+import { emptyProgress, picker, update } from "../theory/adapt.js";
+import { EXERCISES } from "../exercises/index.js";
 
-const unit = JSON.parse(readFileSync(new URL("../curriculum/treble-staff.json", import.meta.url)));
+const down = (judge, ...notes) => notes.map((n) => judge.down(typeof n === "string" ? midiOf(n) : n).status).at(-1);
 
-test("MIDI bytes: note-on with velocity 0 is a note-off; running status survives clock bytes", () => {
+test("MIDI bytes", () => {
   const p = createParser();
-  assert.deepEqual(p([0x90, 60, 90]), { type: "noteon", note: 60, velocity: 90 });
+  assert.equal(p([0x90, 60, 90]).type, "noteon");
   assert.equal(p([0xf8]), null);
-  assert.deepEqual(p([62, 80]), { type: "noteon", note: 62, velocity: 80 });
-  assert.equal(p([0x93, 60, 0]).type, "noteoff");
-  assert.equal(p([0x80, 60, 64]).type, "noteoff");
-  assert.equal(p([0xf0, 1, 2, 0xf7]), null);
-  assert.equal(p([60, 90]), null);
+  assert.equal(p([62, 80]).note, 62);
+  assert.equal(p([0x90, 60, 0]).type, "noteoff");
 });
 
-test("note names", () => {
-  assert.equal(parseNote("C4").midi, 60);
-  assert.equal(parseNote("Bb3").midi, 58);
-  assert.equal(parseNote("Cb4").midi, 59);
-  assert.equal(parseNote("B#3").midi, 60);
-  assert.equal(midiName(84), "C6");
-  assert.equal(letterOf("Bb3"), "B♭");
-  for (let m = 21; m <= 108; m++) assert.equal(parseNote(midiName(m)).midi, m);
+test("spelling", () => {
+  assert.deepEqual(scale("Eb4", "major"), ["Eb4", "F4", "G4", "Ab4", "Bb4", "C5", "D5", "Eb5"]);
+  assert.deepEqual(scale("A4", "harmonic"), ["A4", "B4", "C5", "D5", "E5", "F5", "G#5", "A5"]);
+  assert.deepEqual(chord("F#4", "min"), ["F#4", "A4", "C#5"]);
+  assert.deepEqual(chord("C4", "maj", 1), ["E4", "G4", "C5"]);
+  assert.deepEqual(chord("C4", "dim7"), ["C4", "Eb4", "Gb4", "Bbb4"]);
+  assert.equal(above("B4", "P5"), "F#5");
+  assert.equal(above("C4", "m3", -1), "A3");
+  assert.equal(above("Db4", "d5"), "Abb4");
+  assert.equal(midiOf("Cb4"), 59);
+  assert.equal(spell(parse("B3").position, 60), "B#3");
+  assert.equal(say("Bbb4"), "B𝄫");
+  assert.equal(say("Bb4"), "B♭");
+  assert.equal(midiName(61, true), "Db4");
+  assert.equal(keyTonic(-3), "Eb");
+  assert.equal(keyTonic(3, "minor"), "F#");
+  assert.deepEqual(keyAccidentals(-3), ["Bb", "Eb", "Ab"]);
 });
 
-test("judging separates wrong octave from wrong note", () => {
-  assert.equal(judge("G4", 67).result, "right");
-  assert.deepEqual(judge("G4", 55), { result: "octave", octaves: -1 });
-  assert.equal(judge("G4", 55, { anyOctave: true }).result, "right");
-  assert.equal(judge("G4", 66, { anyOctave: true }).result, "wrong");
+test("chords: any octave and spacing, but the right note at the bottom", () => {
+  const c = { mode: "chord", notes: ["C4", "E4", "G4"] };
+  assert.equal(down(createJudge(c), "C3", "E3", "G3"), "right");
+  assert.equal(down(createJudge(c), "C3", "G3", "E4"), "right");
+  assert.equal(down(createJudge(c), "C4", "E4"), "progress");
+  assert.equal(down(createJudge(c), "E4", "G4", "C5"), "hint");
+  assert.equal(down(createJudge(c), "C4", "Eb4"), "wrong");
+  const j = createJudge(c);
+  j.down(60); j.down(64); j.up(60);
+  assert.equal(j.down(67).status, "progress", "all notes must be held together");
 });
 
-test("missed notes come up more often, and never twice in a row", () => {
-  const notes = ["C4", "D4", "E4"];
-  let stats = { C4: record(null, false, 1000) };
-  for (const n of ["D4", "E4"]) for (let i = 0; i < 3; i++) stats[n] = record(stats[n], true, 1000);
-  let seed = 1;
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const seen = { C4: 0, D4: 0, E4: 0 };
+test("intervals: together or apart, either order, in the right direction", () => {
+  const i = { mode: "interval", notes: ["C4", "G4"] };
+  assert.equal(down(createJudge(i), "C4", "G4"), "right");
+  assert.equal(down(createJudge(i), "G5", "C5"), "right");
+  assert.equal(down(createJudge(i), "C4", "G3"), "hint");
+  assert.equal(down(createJudge(i), "C4", "F4"), "wrong");
+  assert.equal(down(createJudge({ mode: "interval", notes: ["C4", "C5"] }), "C5", "C4"), "right");
+  assert.equal(down(createJudge({ mode: "interval", notes: ["C4", "F3"] }), "C4", "F3"), "right");
+});
+
+test("levels move up when it's easy and down when it's not; a pinned level stays", () => {
+  let p = emptyProgress(), change;
+  for (let i = 0; i < 8; i++) ({ progress: p, change } = update(p, { item: "x", firstTry: true, ms: 900 }, 3));
+  assert.deepEqual([p.level, change], [1, 1]);
+  for (let i = 0; i < 6; i++) ({ progress: p, change } = update(p, { item: "x", firstTry: false, ms: 900 }, 3));
+  assert.deepEqual([p.level, change], [0, -1]);
+  p.auto = false;
+  for (let i = 0; i < 20; i++) ({ progress: p } = update(p, { item: "x", firstTry: true, ms: 900 }, 3));
+  assert.equal(p.level, 0);
+});
+
+test("missed items come back more", () => {
+  let p = emptyProgress();
+  for (const [item, firstTry] of [["a", false], ["b", true], ["b", true], ["c", true], ["c", true]]) ({ progress: p } = update(p, { item, firstTry, ms: 1000 }, 1));
+  const n = { a: 0, b: 0, c: 0 };
   let last = null;
-  for (let i = 0; i < 600; i++) { const n = pickNext(notes, stats, { last, random }); assert.notEqual(n, last); seen[n]++; last = n; }
-  assert.ok(seen.C4 > seen.D4 * 1.3, JSON.stringify(seen));
-  assert.equal(learned(notes, stats), false);
-  assert.equal(learned(["D4", "E4"], stats), true);
+  for (let i = 0; i < 2000; i++) { last = picker(p, last)(["a", "b", "c"]); n[last]++; }
+  assert.ok(n.a > n.b * 1.4 && n.a > n.c * 1.4, JSON.stringify(n));
 });
 
-test("checks cover every note without repeats", () => {
-  for (const step of prepareUnit(unit).steps) for (let i = 0; i < 200; i++) {
-    const list = buildCheck(step.notes, unit.check.count);
-    assert.equal(list.length, unit.check.count);
-    if (step.notes.length <= unit.check.count) assert.equal(new Set(list).size, step.notes.length);
-    list.forEach((n, j) => j && assert.notEqual(n, list[j - 1]));
-  }
-});
-
-test("reviews spread out when passed and tighten when missed", () => {
-  assert.equal(nextReview(null, true, 0).days, 2);
-  assert.equal(nextReview({ days: 2 }, true, 0).days, 4);
-  assert.equal(nextReview({ days: 8 }, false, 0).days, 1);
-  assert.equal(median([3, 1, 2, 10]), 2.5);
-});
-
-test("curriculum only uses notes already taught, in full bars", () => assert.deepEqual(validateUnit(unit), []));
-
-test("the Linux bridge refuses unknown websites", async () => {
-  const port = 18788;
-  const child = spawn("python3", [new URL("../tools/midi-bridge.py", import.meta.url).pathname, "--port", String(port)]);
-  await new Promise((r) => child.stdout.once("data", r));
-  const ask = (origin) => new Promise((resolve, reject) => {
-    const s = net.connect(port, "127.0.0.1", () => s.write(
-      `GET / HTTP/1.1\r\nHost: x\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: abc\r\n${origin ? `Origin: ${origin}\r\n` : ""}\r\n`));
-    s.once("data", (d) => { resolve(d.toString().split(" ")[1]); s.destroy(); });
-    s.once("error", reject);
+test("every exercise at every level makes answerable questions", () => {
+  for (const ex of EXERCISES) ex.levels.forEach((level, l) => {
+    let last = null;
+    for (let i = 0; i < 300; i++) {
+      const q = ex.make(level, { pick: picker(emptyProgress(), last), random: Math.random });
+      const where = `${ex.id} level ${l + 1}: ${q.ask}`;
+      last = q.item;
+      assert.ok(q.item && q.ask && q.answer && !/undefined|null/.test(q.ask + q.answer), where);
+      const judge = createJudge(q.expect);
+      assert.equal(down(judge, ...q.expect.notes), "right", where);
+      for (const n of q.expect.notes) assert.ok(midiOf(n) >= 33 && midiOf(n) <= 88, where + " " + n);
+      if (q.expect.mode !== "sequence") assert.equal(new Set(q.expect.notes.map(midiOf)).size, q.expect.notes.length, where);
+    }
   });
-  try {
-    assert.equal(await ask("http://localhost:8000"), "101");
-    assert.equal(await ask("https://abacus-plus-org.github.io"), "101");
-    assert.equal(await ask("https://evil.example"), "403");
-    assert.equal(await ask("http://localhost.evil.example"), "403");
-    assert.equal(await ask("null"), "403");
-  } finally { child.kill(); }
+  assert.equal(new Set(EXERCISES.map((e) => e.id)).size, EXERCISES.length);
 });

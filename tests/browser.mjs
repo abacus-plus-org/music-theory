@@ -1,215 +1,136 @@
-// Plays through the app in Chromium with a simulated MIDI keyboard.
+// Plays every exercise in Chromium with a simulated MIDI keyboard.
 // Needs Playwright: npm install --no-save playwright && npx playwright install chromium
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { parseNote } from "../theory/notes.js";
-
-const PORT = 8123, URL_ = `http://localhost:${PORT}/`;
-const SHOTS = process.env.SHOTS;
+import { EXERCISES } from "../exercises/index.js";
+const PORT = 8123, URL_ = `http://localhost:${PORT}/`, SHOTS = process.env.SHOTS;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const server = spawn("python3", [new URL("../serve.py", import.meta.url).pathname, "--port", PORT, "--no-open"]);
 await new Promise((r) => server.stdout.once("data", r));
 const browser = await chromium.launch();
 
 function fakeMidi({ permission, plugged }) {
-  const fake = (window.fake = { requests: 0, closed: 0, plugged, name: "Garagekey Mini", accesses: [], permission, status: null });
-  const makePort = () => ({ id: "1", name: fake.name, type: "input", state: "connected", connection: "closed", onmidimessage: null,
-    open() { this.connection = "open"; return Promise.resolve(this); }, close() { fake.closed++; this.connection = "closed"; return Promise.resolve(this); } });
-  navigator.requestMIDIAccess = async () => {
-    fake.requests++;
-    if (fake.fail) throw new DOMException("no", fake.fail);
-    const a = new EventTarget();
-    a.inputs = new Map(fake.plugged ? [["1", makePort()]] : []);
-    fake.accesses.push(a);
-    if (fake.permission !== "granted") { fake.permission = "granted"; }
-    return a;
-  };
-  navigator.permissions.query = async () => (fake.status = { state: fake.permission, onchange: null });
-  fake.send = (...b) => { const p = fake.accesses.at(-1).inputs.get("1"); if (p && p.onmidimessage) p.onmidimessage({ data: new Uint8Array(b), timeStamp: performance.now() }); };
-  fake.plug = (on) => { fake.plugged = on; const a = fake.accesses.at(-1); if (on) a.inputs.set("1", makePort()); else { a.inputs.get("1").state = "disconnected"; a.inputs.delete("1"); } for (let i = 0; i < 5; i++) a.dispatchEvent(new Event("statechange")); };
+  const fake = (window.fake = { plugged, requests: 0, accesses: [] });
+  const port = () => ({ id: "1", name: "Garagekey Mini", type: "input", state: "connected", connection: "open", onmidimessage: null, open: async () => {}, close: async () => {} });
+  navigator.requestMIDIAccess = async () => { fake.requests++; const a = new EventTarget(); a.inputs = new Map(fake.plugged ? [["1", port()]] : []); fake.accesses.push(a); return a; };
+  navigator.permissions.query = async () => ({ state: permission });
+  const send = (...b) => fake.accesses.at(-1).inputs.get("1")?.onmidimessage?.({ data: new Uint8Array(b), timeStamp: performance.now() });
+  window.on = (n) => send(0x90, n, 90); window.off = (n) => send(0x80, n, 0);
+  window.plug = (yes) => { const a = fake.accesses.at(-1); fake.plugged = yes; if (yes) a.inputs.set("1", port()); else { a.inputs.get("1").state = "disconnected"; a.inputs.delete("1"); } a.dispatchEvent(new Event("statechange")); };
+  Object.defineProperty(window, "mx", { get: () => document.querySelector("music-exercise") });
 }
-
-async function open({ permission = "granted", plugged = true, hash = "", size = { width: 1280, height: 800 }, touch = false } = {}) {
-  const context = await browser.newContext({ viewport: size, hasTouch: touch, deviceScaleFactor: 1 });
-  const page = await context.newPage();
+async function open(path, { permission = "granted", plugged = true, size = { width: 1280, height: 800 }, touch = false } = {}) {
+  const page = await (await browser.newContext({ viewport: size, hasTouch: touch })).newPage();
   page.errors = [];
   page.on("pageerror", (e) => page.errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && page.errors.push(m.text()));
   await page.addInitScript(fakeMidi, { permission, plugged });
-  await page.goto(URL_ + hash);
-  await page.waitForSelector("h1, h2");
+  await page.goto(URL_ + path);
+  await page.waitForFunction(() => window.mx?.q);
+  await page.waitForTimeout(150);
   return page;
 }
-const play = (page, midi) => page.evaluate((m) => { fake.send(0x90, m, 90); fake.send(0x90, m, 0); }, midi);
-const target = (page) => page.evaluate(() => document.querySelector(".paper .note:not(.ghost)").dataset.note);
 const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` }); };
-const chip = (page) => page.textContent("#connection");
-const noOverflow = async (page) => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, "page scrolls sideways");
-
-async function doLearn(page) {
-  for (;;) {
-    while (await page.$(".note.current")) await play(page, parseNote(await page.getAttribute(".note.current", "data-note")).midi);
-    const text = await page.textContent(".actions .primary");
-    await page.click(".actions .primary");
-    if (text === "Start practice") return;
-  }
-}
-async function doPractice(page) {
-  for (let i = 0; i < 400; i++) {
-    if (await page.$(".result")) return i;
-    if (await page.$(".paper .note.right")) { await page.waitForTimeout(30); continue; }
-    await play(page, parseNote(await target(page)).midi);
-  }
-  throw new Error("practice never ended");
-}
-async function doTune(page) {
-  while (await page.$(".note.current")) await play(page, parseNote(await page.getAttribute(".note.current", "data-note")).midi);
-}
-async function doCheck(page, wrong = 0) {
-  for (let i = 0; i < 12; i++) {
-    await page.waitForFunction((n) => document.querySelector(".count")?.textContent.startsWith(n + " "), i + 1);
-    const m = parseNote(await target(page)).midi;
-    await play(page, i < wrong ? m + 1 : m);
-  }
-  await page.waitForSelector(".result");
-  return page.textContent(".result h2");
-}
+const answer = (page) => page.evaluate(async () => {
+  const { midiOf } = await import("/theory/music.js"), { mode, notes } = mx.q.expect, ns = notes.map((n) => midiOf(n) - 12);
+  for (const n of ns) { on(n); if (mode === "sequence") off(n); }
+  const done = mx.done, text = mx.message.textContent;
+  for (const n of ns) off(n);
+  return { done, text, first: mx.session.right };
+});
+const fits = (page) => page.evaluate(() => {
+  const box = mx.root.querySelector(".stage").getBoundingClientRect(), bad = [];
+  if (document.documentElement.scrollWidth > innerWidth) bad.push("page is too wide");
+  const parts = [...mx.root.querySelectorAll("h2,.paper,.message,.buttons")].map((x) => [x.className || x.tagName, x.getBoundingClientRect()]);
+  for (const [n, r] of parts) if (r.top < box.top - 1 || r.bottom > box.bottom + 1) bad.push(n + " spills out of the stage");
+  if (mx.keys.root.getBoundingClientRect().bottom > innerHeight + 1) bad.push("keys cut off");
+  return bad;
+});
 
 const tests = {
-  async "whole unit by MIDI"() {
-    const page = await open();
-    assert.equal(await chip(page), "Garagekey Mini");
-    await shot(page, "home");
-    assert.equal(await page.$$eval(".step.locked", (x) => x.length), 2);
-    for (const id of ["c4-g4", "a4-c5", "d5-g5"]) {
-      await page.goto(`${URL_}#/${id}/learn`);
-      await page.waitForSelector(".note.current");
-      if (id === "c4-g4") await shot(page, "learn");
-      await doLearn(page);
-      await page.waitForSelector(".pips");
-      if (id === "c4-g4") {
-        const m = parseNote(await target(page)).midi;
-        await play(page, m + 12);
-        assert.match(await page.textContent(".feedback"), /wrong octave.*one octave lower/);
-        await play(page, m === 60 ? 64 : 60);
-        assert.match(await page.textContent(".feedback"), /That was [CE]\. Try again/);
-        await shot(page, "practice-miss");
-        await play(page, m === 60 ? 64 : 60);
-        assert.ok(await page.$(".key.hint"), "second miss marks the key");
+  async "every exercise and level can be answered by MIDI"() {
+    const page = await open("");
+    for (const ex of EXERCISES) for (let l = 0; l < ex.levels.length; l++) {
+      await page.evaluate(([id, level]) => { location.hash = id; mx.setAttribute("exercise", id); mx.chooseLevel(String(level)); }, [ex.id, l]);
+      for (let i = 0; i < 3; i++) {
+        const r = await answer(page);
+        assert.ok(r.done && r.first === i + 1, `${ex.id} level ${l + 1}: ${JSON.stringify(r)}`);
+        await page.evaluate(() => mx.next());
       }
-      await doPractice(page);
-      if (id === "c4-g4") await shot(page, "practice-done");
-      await page.click(".result .primary");
-      await page.waitForSelector(".sheet");
-      for (let i = 0; i < 5; i++) await play(page, parseNote(await page.getAttribute(".note.current", "data-note")).midi);
-      await shot(page, "tune-" + id);
-      await doTune(page);
-      assert.match(await page.textContent(".feedback"), /without a slip/);
-      await page.click(".actions .primary");
-      if (id === "c4-g4") {
-        await page.waitForSelector(".count");
-        assert.equal(await doCheck(page, 2), "10 of 12");
-        await page.click("text=Try again");
-      }
-      await page.waitForFunction(() => document.querySelector(".count")?.textContent === "1 of 12");
-      assert.equal(await doCheck(page), "12 of 12. Passed.");
-      await shot(page, "check-" + id);
     }
-    await page.goto(URL_ + "#/");
-    await page.waitForSelector(".home");
-    assert.equal(await page.$$eval(".step.passed", (x) => x.length), 3);
-    assert.equal(await page.$(".due"), null);
-    await page.evaluate(() => { const k = "music-theory.v1", d = JSON.parse(localStorage[k]); d.review["treble-staff"].due = 1; localStorage[k] = JSON.stringify(d); });
+    assert.deepEqual(page.errors, []);
+  },
+  async "mistakes, hints, show me and slips"() {
+    const page = await open("#build-chord");
+    await page.evaluate(() => { mx.exercise = { ...mx.exercise, levels: [{ label: "x", types: ["maj"], roots: ["D"] }] }; mx.next(); });
+    await page.evaluate(() => { on(62); on(65); off(65); });
+    await page.waitForTimeout(150);
+    assert.equal(await page.evaluate(() => mx.misses), 0, "a brushed key counted as a miss");
+    await page.evaluate(() => on(65));
+    await page.waitForTimeout(150);
+    assert.match(await page.evaluate(() => mx.message.textContent), /That's F\./);
+    await shot(page, "chord-miss");
+    await page.evaluate(() => { off(65); off(62); on(66); on(69); on(74); });
+    assert.match(await page.evaluate(() => mx.message.textContent), /put D at the bottom/);
+    await page.evaluate(() => { [66, 69, 74].forEach(off); mx.showMe(); });
+    await shot(page, "chord-show");
+    await page.evaluate(() => { [62, 66, 69].forEach(on); });
+    assert.ok(await page.evaluate(() => mx.done && mx.session.right === 0));
+    await shot(page, "chord-right");
+    await page.waitForFunction(() => !mx.done);
+  },
+  async "levels rise, and are remembered"() {
+    const page = await open("#build-note");
+    for (let i = 0; i < 8; i++) { await answer(page); if (i < 7) await page.evaluate(() => mx.next()); }
+    await page.waitForFunction(() => /Moving up: Sharps/.test(mx.message.textContent));
     await page.reload();
-    await page.waitForSelector(".due");
+    await page.waitForFunction(() => window.mx?.q);
+    assert.equal(await page.evaluate(() => mx.progress.level), 1);
+  },
+  async "unplugging lets go of keys; replugging and polling reconnect"() {
+    const page = await open("#build-note");
+    await page.evaluate(() => { on(90); plug(false); });
+    await page.waitForFunction(() => mx.chip.textContent === "Plug in a keyboard");
+    assert.equal(await page.evaluate(() => mx.held.size), 0);
+    await page.evaluate(() => plug(true));
+    await page.waitForFunction(() => mx.chip.textContent === "Garagekey Mini");
+    await page.waitForTimeout(50);
+    assert.ok((await answer(page)).done);
+  },
+  async "on-screen keys: chords latch, one tap at a time"() {
+    const page = await open("#build-chord", { permission: "prompt", size: { width: 360, height: 740 }, touch: true });
+    const notes = await page.evaluate(async () => { const { midiOf } = await import("/theory/music.js"); return mx.q.expect.notes.map(midiOf); });
+    for (const n of notes) await page.locator(`.key[data-midi="${n}"]`).tap({ position: { x: 8, y: 80 } });
+    assert.ok(await page.evaluate(() => mx.done));
+    await page.waitForFunction(() => !mx.done);
+    assert.equal(await page.evaluate(() => mx.held.size), 0);
+  },
+  async "embedding: goal, events, two on a page"() {
+    const page = await open("examples/embed.html");
+    await page.evaluate(() => { window.got = []; addEventListener("answer", (e) => got.push(e.detail)); });
+    for (let i = 0; i < 5; i++) { await answer(page); if (i < 4) await page.evaluate(() => mx.next()); }
+    await page.waitForFunction(() => /"asked":5,"right":5/.test(document.getElementById("log").textContent));
+    assert.equal(await page.evaluate(() => got.length), 5);
+    await shot(page, "embed");
     assert.deepEqual(page.errors, []);
   },
-  async "unplug, replug, held keys and returning to the tab"() {
-    const page = await open({ hash: "#/c4-g4/practice" });
-    await page.evaluate(() => fake.send(0x90, 72, 90));
-    assert.ok(await page.$('.key.down[data-midi="72"]'));
-    await page.evaluate(() => fake.plug(false));
-    await page.waitForFunction(() => document.getElementById("connection").textContent === "No keyboard");
-    assert.equal(await page.$(".key.down"), null, "a key stuck down after unplugging");
-    await page.evaluate(() => fake.plug(true));
-    await page.waitForFunction(() => document.getElementById("connection").textContent === "Garagekey Mini");
-    await play(page, parseNote(await target(page)).midi);
-    assert.ok(await page.$(".note.right"), "no input after replugging");
-    const before = await page.evaluate(() => fake.requests);
-    await page.evaluate(async () => {
-      Object.defineProperty(document, "hidden", { value: true, configurable: true });
-      document.dispatchEvent(new Event("visibilitychange"));
-      await new Promise((r) => setTimeout(r, 1100));
-      Object.defineProperty(document, "hidden", { value: false, configurable: true });
-      document.dispatchEvent(new Event("visibilitychange"));
-      await new Promise((r) => setTimeout(r, 200));
-    });
-    assert.equal(await page.evaluate(() => fake.requests), before + 1);
-    await page.evaluate(() => fake.send(0x90, 72, 90));
-    assert.ok(await page.$('.key.down[data-midi="72"]'), "no input after returning to the tab");
-    assert.deepEqual(page.errors, []);
-  },
-  async "a keyboard that appears without any event is found by polling"() {
-    const page = await open({ plugged: false });
-    assert.equal(await chip(page), "No keyboard");
-    await page.evaluate(() => { fake.plugged = true; });
-    await page.waitForFunction(() => document.getElementById("connection").textContent === "Garagekey Mini", null, { timeout: 9000 });
-  },
-  async "asks only after a tap, and explains a block"() {
-    const page = await open({ permission: "prompt" });
-    assert.equal(await page.evaluate(() => fake.requests), 0);
-    await page.click("#connection");
-    await page.waitForFunction(() => document.getElementById("connection").textContent === "Garagekey Mini");
-    const p2 = await open({ permission: "prompt" });
-    await p2.evaluate(() => { fake.fail = "NotAllowedError"; });
-    await p2.click("#connection");
-    await p2.waitForFunction(() => document.getElementById("connection").textContent === "MIDI is blocked");
-  },
-  async "phone: taps work and nothing overflows"() {
-    for (const [name, size] of [["portrait", { width: 360, height: 740 }], ["landscape", { width: 740, height: 360 }]]) {
-      const page = await open({ permission: "prompt", size, touch: true });
-      await noOverflow(page);
-      await shot(page, `phone-${name}-home`);
-      for (const part of ["learn", "practice", "tune"]) {
-        await page.goto(`${URL_}#/c4-g4/${part}`);
-        await page.waitForSelector(".paper");
-        await noOverflow(page);
-        if (part !== "tune") {
-          const cut = await page.evaluate(() => {
-            const area = document.getElementById("main").getBoundingClientRect();
-            return [...document.querySelectorAll(".paper, .feedback, .actions, .pips")].filter((x) => x.getBoundingClientRect().bottom > area.bottom + 1).map((x) => x.className);
-          });
-          assert.deepEqual(cut, [], `${name} ${part}: hidden behind the keys`);
-        }
-        await shot(page, `phone-${name}-${part}`);
+  async "layout fits everywhere"() {
+    for (const [name, size] of [["desktop", { width: 1280, height: 800 }], ["portrait", { width: 360, height: 740 }], ["landscape", { width: 740, height: 340 }]]) for (const midi of [true, false]) {
+      const page = await open("", { size, touch: name !== "desktop", permission: midi ? "granted" : "prompt" });
+      for (const ex of EXERCISES) {
+        await page.evaluate(([id, l]) => { location.hash = id; mx.setAttribute("exercise", id); mx.chooseLevel(String(l)); mx.misses = 1; mx.miss(61); }, [ex.id, ex.levels.length - 1]);
+        await page.waitForTimeout(40);
+        assert.deepEqual(await fits(page), [], `${name} ${ex.id} midi=${midi}`);
+        if (["read-note", "read-interval", "read-key", "build-scale", "read-chord", "hear-interval"].includes(ex.id) && midi === (name === "desktop")) await shot(page, `${name}-${ex.id}`);
       }
-      await page.goto(`${URL_}#/c4-g4/practice`);
-      await page.waitForSelector(".pips");
-      await page.tap(`.key[data-midi="${parseNote(await target(page)).midi}"]`);
-      assert.match(await page.textContent(".feedback"), /^Yes/);
-      await page.goto(`${URL_}#/settings`);
-      await page.waitForSelector(".settings");
-      await noOverflow(page);
-      assert.deepEqual(page.errors, []);
     }
-  },
-  async "settings show the keyboard, presses and a report"() {
-    const page = await open({ hash: "#/settings" });
-    await play(page, 48);
-    await page.waitForSelector(".presses li");
-    assert.match(await page.textContent(".devices"), /Miditech Garagekey Mini, 37 keys, normally C3 to C6/);
-    assert.match(await page.textContent(".presses"), /C3 MIDI 48/);
-    await shot(page, "settings");
   },
 };
-
 let failed = 0;
 for (const [name, run] of Object.entries(tests)) {
   if (process.argv[2] && !name.includes(process.argv[2])) continue;
-  try { await run(); console.log("ok   " + name); } catch (e) { failed++; console.log("FAIL " + name + "\n" + e.stack); }
+  try { await run(); console.log("ok   " + name); } catch (e) { failed++; console.log("FAIL " + name + "\n" + e.stack.slice(0, 700)); }
 }
-await browser.close();
-server.kill();
-process.exit(failed ? 1 : 0);
+await browser.close(); server.kill(); process.exit(failed ? 1 : 0);

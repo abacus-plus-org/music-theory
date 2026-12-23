@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A lesson with exercises in it</title>
+<style>body{font:18px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 80px}music-exercise{height:520px;border:1px solid #d5dae1;border-radius:12px;overflow:hidden;margin:20px 0}output{display:block;color:#5c6470}</style></head><body>
+<h1>Major and minor chords</h1>
+<p>A major chord stacks a major third and then a minor third. Start with C, F and G, which use only white keys.</p>
+<music-exercise exercise="build-chord" level="1" goal="5"></music-exercise>
+<p>Lower the middle note by one key and the chord turns minor. Can you hear the difference?</p>
+<music-exercise exercise="hear-chord" level="1" goal="6"></music-exercise>
+<output id="log">Results appear here as your page would receive them.</output>
+<script type="module" src="../ui/exercise-element.js"></script>
+<script>addEventListener("complete", (e) => { document.getElementById("log").textContent = JSON.stringify(e.detail); });</script>
+</body></html>

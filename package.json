@@ -5,6 +5,6 @@
   "scripts": {
     "start": "python3 serve.py",
     "test": "node --test tests/unit.test.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/addon.mjs"
+    "test:browser": "node tests/browser.mjs"
   }
 }

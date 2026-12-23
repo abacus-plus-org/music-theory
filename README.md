@@ -1,59 +1,47 @@
 # Music Theory
 
-**Start with [`addon/`](addon/):** it lets you answer musictheory.net's own exercises on a MIDI keyboard. It presses that site's buttons for you and contains none of its code. Install steps are in `addon/index.html`. After editing `input/` or `addon/src/`, run `python3 addon/build.py`. On Linux machines that need the MIDI bridge, start it with `--allow-origin https://www.musictheory.net`.
-
-The rest of this README covers the earlier standalone app.
-
-A music theory curriculum you answer by playing. The first unit teaches the treble staff from middle C to top G, on a MIDI keyboard or the on-screen keys.
-
-Each step has four parts: **Learn** (short pages, each answered by playing), **Practice** (asks more often for the notes you miss), **Play a tune** (the new notes in real music) and **Check** (11 of 12 opens the next step). A short review comes back two days after a passed check, then at longer gaps.
+Music theory exercises you answer by playing. Runs locally, has no dependencies and no build step, and each exercise can be dropped into any page.
 
 ## Run it
 
-Python 3 is the only requirement.
+Python 3 is the only requirement. `python3 serve.py` on Linux, `py serve.py` on Windows. It opens `http://localhost:8000/`; use Chrome, Edge or Firefox. On Android, use an `https` address such as GitHub Pages, because browsers block MIDI on `http://192.168...`.
 
-- **Linux:** `python3 serve.py`
-- **Windows:** `py serve.py`
+If a Linux browser can't open MIDI at all, run `python3 tools/midi-bridge.py` as well.
 
-It opens `http://localhost:8000/`. Use Chrome, Edge or Firefox. Opening `index.html` directly won't work.
+## Use an exercise in a curriculum page
 
-**Android phone:** browsers allow MIDI only on `https` or `localhost`, so your computer's `http://192.168...` address won't work. Either:
+```html
+<script type="module" src="ui/exercise-element.js"></script>
+<music-exercise exercise="build-chord" level="2" goal="10" style="height: 520px"></music-exercise>
+<script>
+  addEventListener("complete", (e) => console.log(e.detail)); // { exercise, asked, right, medianMs }
+</script>
+```
 
-- turn on GitHub Pages for this repository and open the `https` address in Chrome, or
-- connect the phone by USB with debugging on, run `adb reverse tcp:8000 tcp:8000`, and open `http://localhost:8000/` on the phone. The keyboard needs the phone's USB port, so use wireless debugging for this.
+- `level` stays on one level. Leave it out and the level adapts.
+- `goal` ends after that many questions. Leave it out for open practice.
+- `answer` fires after every question: `{ exercise, item, level, firstTry, ms }`.
+- Set the element's `store` property (`get(id)`, `set(id, progress)`) to save progress somewhere other than this browser.
+- Colors follow `--mx-accent`, `--mx-bg`, `--mx-ink` and the others at the top of `ui/exercise-element.css`.
 
-**Linux without the ALSA sequencer:** if the browser can't open MIDI, run `python3 tools/midi-bridge.py` as well, then connect again.
+See `examples/embed.html` for a working lesson page.
 
-## Playtesting
+## Add an exercise
 
-Settings shows the connected keyboard and the last keys pressed. **Copy report** copies scores, answer times and connection details. Progress stays in each browser, so each device has its own.
+Add one entry to `exercises/index.js`. It lists its levels and returns a question: what to ask, what to show or play, and which notes answer it. The staff, sound, MIDI, judging, hints, levels and scoring come with it, and the tests pick it up automatically.
 
-Things to watch on each keyboard:
+## How it's divided
 
-1. Does the name appear without a reload, including after unplugging and replugging?
-2. Does it still respond after switching to another app and back?
-3. Are the octaves right? If not, does the octave message make sense?
-4. Any lag, stuck notes or double notes?
-
-## Layout
-
-| Folder | What's in it |
-|---|---|
-| `input/` | MIDI connection and recovery (`midi.js`), message parsing, the Linux bridge client. Knows nothing about screens, so other apps can use it. |
-| `theory/` | Note names, answer judging, what to ask next, review timing |
-| `curriculum/` | Lessons, tunes and passing scores, as data |
-| `app/` | Screens, staff drawing, on-screen keys, sound, saved progress |
-| `data/` | Known MIDI keyboards, from `abacus-plus-org/piano` |
-| `tools/` | Linux MIDI bridge |
-| `docs/` | [Coverage plan](docs/coverage.md) |
+| Folder | Job | Depends on |
+|---|---|---|
+| `input/` | MIDI connection and recovery | nothing |
+| `theory/` | `music.js` spelling, scales, chords, keys; `judge.js` is this the answer?; `adapt.js` what to ask next | nothing |
+| `exercises/` | The exercises, as definitions | `theory/` |
+| `ui/` | Staff, keys, sound, and the `<music-exercise>` element | all of the above |
+| `app.js`, `index.html` | The standalone app: a list around one element | `ui/`, `exercises/` |
 
 ## Tests
 
-- `npm test`: logic, curriculum rules and bridge security. Needs Node 20 or later and Python 3.
-- `npm run test:browser`: plays through the app with a simulated keyboard. Needs Playwright (see the top of `tests/browser.mjs`).
+`npm test` checks the theory and that every exercise at every level can be answered (Node 20+). `npm run test:browser` plays them all with a simulated keyboard (needs Playwright). [docs/coverage.md](docs/coverage.md) tracks topics.
 
-The curriculum test fails if a lesson or tune uses a note before it is taught, or if a bar doesn't add up.
-
-## Credits
-
-Music symbols are outlines from Bravura, © Steinberg, under the SIL Open Font License (`app/glyphs-LICENSE.txt`). The tunes are in the public domain.
+Music symbols are outlines from Bravura, © Steinberg, SIL Open Font License (`ui/glyphs-LICENSE.txt`).
