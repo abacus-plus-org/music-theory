@@ -1,5 +1,5 @@
 // The rules for the skill map. No screen code, no order written down anywhere.
-export const SUBJECTS = ["think", "reading", "writing", "math", "music"];
+export const SUBJECTS = ["think", "reading", "writing", "math", "music", "world"];
 
 export const met = (skill, known) => skill.needs.every((id) => known.has(id));
 

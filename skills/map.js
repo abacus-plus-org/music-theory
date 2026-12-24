@@ -36,6 +36,8 @@ function toggle(name) {
   if (picked && !byId.has(picked)) open(null); else { draw(); if (picked) center(); }
   panel.querySelector(`[data-subject=${name}]`)?.focus({ preventScroll: true });
 }
+const LABEL = { world: "real world" };
+const label = (n) => LABEL[n] || n;
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const node = (s, x, y, w, h, extra = "") => el("button", {
@@ -47,7 +49,7 @@ const node = (s, x, y, w, h, extra = "") => el("button", {
 /* ---------- everything: grades down the page, a lane for each subject ---------- */
 function drawAll() {
   const W = 88, H = 46, SX = 92, SY = 56, HEAD = 40;
-  const slots = { think: 1, reading: 3, writing: 2, math: 4, music: 3 };
+  const slots = { think: 1, reading: 3, writing: 2, math: 4, music: 3, world: 2 };
   const lanes = {}, at = new Map(), bands = [];
   let left = 8;
   const shown = SUBJECTS.filter((n) => active.has(n));
@@ -78,7 +80,7 @@ function drawAll() {
   map.style.cssText = `width:${left}px;height:${top + 10}px;zoom:${innerWidth > 800 ? Math.max(0.85, Math.min(1.15, (scroll.clientWidth - 4) / left)) : 1}`;
   map.replaceChildren(...bands.map(([label, y]) => el("div", { class: "band", style: `top:${y}px` }, label)),
     svg("svg", { width: left, height: top }, ...lines.map((l) => l.path)),
-    ...shown.map((n) => el("div", { class: "lane", style: `left:${lanes[n].left}px;width:${lanes[n].width}px` }, el("h2", {}, n))),
+    ...shown.map((n) => el("div", { class: "lane", style: `left:${lanes[n].left}px;width:${lanes[n].width}px` }, el("h2", {}, label(n)))),
     ...skills.map((s) => { const p = at.get(s.id); return node(s, p.x, p.y, W, H); }));
   // Pointing at a skill previews its whole chain.
   const show = (id) => {
@@ -115,13 +117,14 @@ function drawChain() {
 
 /* ---------- words ---------- */
 const link = (s, note) => el("li", {}, el("button", { type: "button", class: "link", onclick: () => open(s.id) }, s.name), note ? el("span", { class: "dim" }, ` ${note}`) : null);
-const key = () => el("div", { class: "key", role: "group", "aria-label": "Subjects to show" }, ...SUBJECTS.map((n) => el("button", { type: "button", class: active.has(n) ? n : "off", "data-subject": n, "aria-pressed": String(active.has(n)), onclick: () => toggle(n) }, n)));
+const key = () => el("div", { class: "key", role: "group", "aria-label": "Subjects to show" }, ...SUBJECTS.map((n) => el("button", { type: "button", class: active.has(n) ? n : "off", "data-subject": n, "aria-pressed": String(active.has(n)), onclick: () => toggle(n) }, label(n))));
 function wordsAll() {
   const heavy = [...skills].sort((a, b) => weight.get(b.id) - weight.get(a.id)).slice(0, 8);
   const long = SUBJECTS.filter((n) => active.has(n) && (n !== "think" || active.size === 1)).map((n) => skills.filter((s) => s.subject === n).reduce((a, b) => (runs.get(b.id).length > runs.get(a.id).length ? b : a))).sort((a, b) => runs.get(b.id).length - runs.get(a.id).length);
   return [key(), el("h2", {}, "Tap a skill to see its chain"),
     el("p", { class: "dim" }, active.size < SUBJECTS.length ? `${skills.length} of ${everything.length} skills showing.${skills.some((s) => s.via.length) ? " Dotted lines pass through a hidden subject." : ""}` : `${skills.length} skills. Tap a subject above to hide it.`),
     el("p", { class: "dim" }, "What comes next depends on what a child already knows, never on age. ", el("span", { class: "body sample" }, "Outlined"), " skills also depend on the body."),
+    ...(active.has("world") ? [el("h3", {}, "Or pick where to end up"), el("div", { class: "key" }, ...skills.filter((s) => s.subject === "world").sort((a, b) => a.name.localeCompare(b.name)).map((s) => el("button", { type: "button", class: "world goal", onclick: () => open(s.id) }, s.name)))] : []),
     el("h3", {}, "The longest chains end at"), el("ul", {}, ...long.map((s) => link(s, `${runs.get(s.id).length} in a row`))),
     el("h3", {}, "Most rests on"), el("ul", {}, ...heavy.map((s) => link(s, `${weight.get(s.id)} later skills`))),
     known.size ? el("h3", {}, "Ready next") : null, known.size ? el("ul", {}, ...next(skills, known).slice(0, 8).map((s) => link(s))) : null,
@@ -129,21 +132,24 @@ function wordsAll() {
 }
 function wordsChain() {
   const s = byId.get(picked), before = pathTo(skills, picked).filter((x) => x !== s), after = buildsOn(skills, picked), run = mainRun();
+  const leads = buildsOn(everything, picked).filter((x) => x.subject === "world").sort((a, b) => pathTo(everything, a.id).length - pathTo(everything, b.id).length);
   const others = [...new Set((mode === "needs" ? before : after).map((x) => x.subject))].filter((x) => x !== s.subject);
   const count = mode === "needs" ? before.length : after.length;
   const todo = before.filter((x) => !known.has(x.id)), acts = activities.filter((a) => a.skill === picked), together = acts.find((a) => a.kind === "together"), app = acts.find((a) => a.kind === "app" && a.ready);
   const skipped = [...new Set((mode === "needs" ? [...before, s] : after).flatMap((x) => x.hidden))].map((id) => full.get(id));
   return [key(), el("h2", {}, s.can),
-    el("p", {}, count ? (mode === "needs" ? `${plural(count, "skill")} come${count === 1 ? "s" : ""} first.` : `${plural(count, "later skill")} rest${count === 1 ? "s" : ""} on this.`) + ` The thick line is the longest run: ${run.length} in a row.` + (others.length ? ` It draws in ${names(others)}.` : "") : mode === "needs" ? "Nothing on the map has to come first." : "Nothing on the map builds on this yet."),
-    el("p", { class: "dim" }, `${s.subject[0].toUpperCase() + s.subject.slice(1)}, step ${bandOf(s) + 1}${s.standard ? `. Lines up with ${s.standard}` : ""}`),
+    el("p", {}, count ? (mode === "needs" ? `${plural(count, "skill")} come${count === 1 ? "s" : ""} first.` : `${plural(count, "later skill")} rest${count === 1 ? "s" : ""} on this.`) + ` The thick line is the longest run: ${run.length} in a row.` + (others.length ? ` It draws in ${names(others.map(label))}.` : "") : mode === "needs" ? "Nothing on the map has to come first." : "Nothing on the map builds on this yet."),
+    el("p", { class: "dim" }, `${label(s.subject)[0].toUpperCase() + label(s.subject).slice(1)}, step ${bandOf(s) + 1}${s.standard ? `. Lines up with ${s.standard}` : ""}`),
+    s.why ? el("p", {}, `${s.why} `, el("a", { href: s.link, target: "_blank", rel: "noopener" }, "Read about it")) : null,
     s.body ? el("p", { class: "gate" }, el("strong", {}, "Depends on the body. "), `${s.body}. That takes growth as well as practice, so check the child, not their age.`) : null,
     ...[...new Set(skipped.map((x) => x.subject))].map((n) => {
       const all = skipped.filter((x) => x.subject === n), near = all.filter((x) => (mode === "needs" ? [...before, s] : after).some((y) => full.get(y.id).needs.includes(x.id)));
       const main = near.length ? near : all.slice(0, 1), rest = all.length - main.length;
-      return el("p", {}, `${mode === "needs" ? "Also needs" : "Later skills also need"} ${n}: ${names(main.map((x) => x.name))}${rest ? `, and ${rest} before ${main.length > 1 ? "those" : "that"}` : ""}. `, el("button", { type: "button", class: "link", onclick: () => toggle(n) }, `Show ${n}`));
+      return el("p", {}, `${mode === "needs" ? "Also needs" : "Later skills also need"} ${label(n)}: ${names(main.map((x) => x.name))}${rest ? `, and ${rest} before ${main.length > 1 ? "those" : "that"}` : ""}. `, el("button", { type: "button", class: "link", onclick: () => toggle(n) }, `Show ${label(n)}`));
     }),
     known.has(picked) ? el("button", { type: "button", class: "act", onclick: () => mark([picked], false) }, "Not yet, actually")
       : el("button", { type: "button", class: "act", onclick: () => mark([...todo.map((x) => x.id), picked], true) }, todo.length ? `Can do this and the ${todo.length} before it` : "Can do this"),
+    leads.length ? el("h3", {}, "Where it can take you") : null, leads.length ? el("ul", {}, ...leads.slice(0, 8).map((x) => link(x)), leads.length > 8 ? el("li", { class: "dim" }, `and ${leads.length - 8} more`) : null) : null,
     together ? el("h3", {}, "Try it together") : null, together ? el("p", {}, together.do) : null, together ? el("p", { class: "dim" }, `Look for: ${together.look_for}`) : null,
     app ? el("a", { href: `../#${app.exercise}` }, "Practice it in the music app") : null,
     mode === "needs" ? el("h3", {}, "Longest run") : null, mode === "needs" ? el("ol", {}, ...run.map((id) => link(byId.get(id)))) : null];

@@ -1,0 +1,298 @@
+{
+ "subject": "world",
+ "skills": [
+  {
+   "id": "world.languages",
+   "name": "Another language",
+   "can": "Start a second language",
+   "why": "Hearing and copying sounds is enough to begin.",
+   "link": "https://en.wikipedia.org/wiki/Second_language",
+   "needs": []
+  },
+  {
+   "id": "world.poetry",
+   "name": "Poetry",
+   "can": "Start writing poems",
+   "why": "Rhyme and syllables are its building blocks.",
+   "link": "https://en.wikipedia.org/wiki/Poetry",
+   "needs": [
+    "reading.rhyme",
+    "reading.syllables"
+   ]
+  },
+  {
+   "id": "world.cooking",
+   "name": "Cooking",
+   "can": "Follow a simple recipe with a grown-up",
+   "why": "Recipes are short sentences, counted steps and fractions of a cup.",
+   "link": "https://en.wikipedia.org/wiki/Cooking",
+   "needs": [
+    "reading.simple-sentences",
+    "math.fraction-meaning"
+   ]
+  },
+  {
+   "id": "world.programming",
+   "name": "Programming",
+   "can": "Start writing small programs",
+   "why": "Programs are patterns, exact steps and things that must be equal.",
+   "link": "https://en.wikipedia.org/wiki/Computer_programming",
+   "needs": [
+    "think.repeat-pattern",
+    "math.word-problems-1"
+   ]
+  },
+  {
+   "id": "world.carpentry",
+   "name": "Carpentry",
+   "can": "Plan a simple build",
+   "why": "Every cut is a length, often a fraction of an inch.",
+   "link": "https://en.wikipedia.org/wiki/Carpentry",
+   "needs": [
+    "math.fraction-line",
+    "math.area"
+   ]
+  },
+  {
+   "id": "world.money",
+   "name": "Money",
+   "can": "Make a simple budget",
+   "why": "Prices are decimals, and a budget is adding and taking away.",
+   "link": "https://en.wikipedia.org/wiki/Budget",
+   "needs": [
+    "math.decimal-math"
+   ]
+  },
+  {
+   "id": "world.geometry",
+   "name": "Geometry",
+   "can": "Start geometry",
+   "why": "It grows from area, volume and points on a grid.",
+   "link": "https://en.wikipedia.org/wiki/Geometry",
+   "needs": [
+    "math.volume",
+    "math.graph-points"
+   ]
+  },
+  {
+   "id": "world.algebra",
+   "name": "Algebra",
+   "can": "Start algebra",
+   "why": "It's arithmetic where one number is unknown and both sides stay equal.",
+   "link": "https://en.wikipedia.org/wiki/Algebra",
+   "needs": [
+    "math.word-problems-2",
+    "math.divide-fractions"
+   ]
+  },
+  {
+   "id": "world.statistics",
+   "name": "Statistics",
+   "can": "Start statistics",
+   "why": "It turns counts into graphs, decimals and comparisons.",
+   "link": "https://en.wikipedia.org/wiki/Statistics",
+   "needs": [
+    "math.decimal-math",
+    "math.graph-points"
+   ]
+  },
+  {
+   "id": "world.storytelling",
+   "name": "Storytelling",
+   "can": "Start making stories, comics or films",
+   "why": "Events in order, with something at the heart of them.",
+   "link": "https://en.wikipedia.org/wiki/Storytelling",
+   "needs": [
+    "writing.sequence-story",
+    "reading.story-lesson"
+   ]
+  },
+  {
+   "id": "world.nature",
+   "name": "Nature study",
+   "can": "Start noticing and recording nature",
+   "why": "Sorting, counting and describing what you see.",
+   "link": "https://en.wikipedia.org/wiki/Nature_study",
+   "needs": [
+    "think.match-same",
+    "math.count-things-20"
+   ]
+  },
+  {
+   "id": "world.biology",
+   "name": "Biology",
+   "can": "Start biology",
+   "why": "Its long words are built from parts, and its texts are full of main ideas.",
+   "link": "https://en.wikipedia.org/wiki/Biology",
+   "needs": [
+    "world.nature",
+    "reading.main-idea",
+    "reading.long-words"
+   ]
+  },
+  {
+   "id": "world.geography",
+   "name": "Geography",
+   "can": "Start geography",
+   "why": "Maps are grids and scales, and places come with things to read.",
+   "link": "https://en.wikipedia.org/wiki/Geography",
+   "needs": [
+    "math.graph-points",
+    "reading.main-idea"
+   ]
+  },
+  {
+   "id": "world.astronomy",
+   "name": "Astronomy",
+   "can": "Start astronomy",
+   "why": "Space needs very big numbers.",
+   "link": "https://en.wikipedia.org/wiki/Astronomy",
+   "needs": [
+    "math.big-numbers",
+    "reading.main-idea"
+   ]
+  },
+  {
+   "id": "world.history",
+   "name": "History",
+   "can": "Start working like a historian",
+   "why": "Historians compare sources that don't agree.",
+   "link": "https://en.wikipedia.org/wiki/History",
+   "needs": [
+    "reading.compare-sources"
+   ]
+  },
+  {
+   "id": "world.literature",
+   "name": "Literature",
+   "can": "Start studying literature",
+   "why": "It asks what a story means and how you can tell.",
+   "link": "https://en.wikipedia.org/wiki/Literature",
+   "needs": [
+    "reading.theme",
+    "writing.opinion"
+   ]
+  },
+  {
+   "id": "world.journalism",
+   "name": "Journalism",
+   "can": "Report a true story",
+   "why": "Find sources, check them and write it clearly.",
+   "link": "https://en.wikipedia.org/wiki/Journalism",
+   "needs": [
+    "writing.research"
+   ]
+  },
+  {
+   "id": "world.law",
+   "name": "Law and debate",
+   "can": "Argue a case fairly",
+   "why": "A case is reasons backed by evidence.",
+   "link": "https://en.wikipedia.org/wiki/Debate",
+   "needs": [
+    "writing.evidence"
+   ]
+  },
+  {
+   "id": "world.physics",
+   "name": "Physics",
+   "can": "Start physics",
+   "why": "Motion and force are measured, graphed and solved for.",
+   "link": "https://en.wikipedia.org/wiki/Physics",
+   "needs": [
+    "world.algebra",
+    "world.geometry"
+   ]
+  },
+  {
+   "id": "world.chemistry",
+   "name": "Chemistry",
+   "can": "Start chemistry",
+   "why": "Mixtures and reactions run on ratios.",
+   "link": "https://en.wikipedia.org/wiki/Chemistry",
+   "needs": [
+    "world.algebra",
+    "reading.long-words"
+   ]
+  },
+  {
+   "id": "world.engineering",
+   "name": "Engineering",
+   "can": "Start engineering",
+   "why": "Physics put to work building things.",
+   "link": "https://en.wikipedia.org/wiki/Engineering",
+   "needs": [
+    "world.physics",
+    "world.carpentry"
+   ]
+  },
+  {
+   "id": "world.medicine",
+   "name": "Medicine",
+   "can": "Start on the road to medicine",
+   "why": "It rests on how living things and chemicals work.",
+   "link": "https://en.wikipedia.org/wiki/Medicine",
+   "needs": [
+    "world.biology",
+    "world.chemistry",
+    "world.statistics"
+   ]
+  },
+  {
+   "id": "world.data-science",
+   "name": "Data science",
+   "can": "Start finding answers in data",
+   "why": "Statistics, with programs doing the counting.",
+   "link": "https://en.wikipedia.org/wiki/Data_science",
+   "needs": [
+    "world.statistics",
+    "world.programming"
+   ]
+  },
+  {
+   "id": "world.game-design",
+   "name": "Game design",
+   "can": "Design a small game",
+   "why": "A story with rules a computer can follow.",
+   "link": "https://en.wikipedia.org/wiki/Game_design",
+   "needs": [
+    "world.programming",
+    "world.storytelling"
+   ]
+  },
+  {
+   "id": "world.band",
+   "name": "Play in a band",
+   "can": "Play a part with other people",
+   "why": "Everyone keeps the same beat and reads their own part.",
+   "link": "https://en.wikipedia.org/wiki/Musical_ensemble",
+   "needs": [
+    "music.play-rhythm",
+    "music.time-signature"
+   ]
+  },
+  {
+   "id": "world.songwriting",
+   "name": "Songwriting",
+   "can": "Write a song",
+   "why": "Words with rhythm over chords.",
+   "link": "https://en.wikipedia.org/wiki/Songwriter",
+   "needs": [
+    "world.poetry",
+    "music.chords",
+    "music.play-rhythm"
+   ]
+  },
+  {
+   "id": "world.acoustics",
+   "name": "Science of sound",
+   "can": "Start on why notes sound good together",
+   "why": "Musical intervals turn out to be simple fractions.",
+   "link": "https://en.wikipedia.org/wiki/Acoustics",
+   "needs": [
+    "music.intervals",
+    "math.equal-fractions"
+   ]
+  }
+ ]
+}
