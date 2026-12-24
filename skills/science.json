@@ -1,0 +1,197 @@
+{
+ "subject": "science",
+ "skills": [
+  {
+   "id": "science.notice",
+   "name": "Notice and describe",
+   "can": "Describe something using more than one sense",
+   "needs": []
+  },
+  {
+   "id": "science.living",
+   "name": "Living or not",
+   "can": "Say whether something is alive and how they know",
+   "needs": [
+    "science.notice"
+   ]
+  },
+  {
+   "id": "science.animal-parts",
+   "name": "What animal parts do",
+   "can": "Say what an animal's parts help it do",
+   "needs": [
+    "science.notice"
+   ]
+  },
+  {
+   "id": "science.animal-groups",
+   "name": "Sort animals",
+   "can": "Sort animals into mammals, birds, fish, reptiles, amphibians and insects",
+   "needs": [
+    "science.animal-parts",
+    "think.match-same"
+   ]
+  },
+  {
+   "id": "science.habitats",
+   "name": "Where animals live",
+   "can": "Match an animal to where it lives and say why it fits",
+   "needs": [
+    "science.animal-parts"
+   ]
+  },
+  {
+   "id": "science.life-cycle",
+   "name": "Life cycles",
+   "can": "Put the stages of a life in order",
+   "needs": [
+    "science.living"
+   ]
+  },
+  {
+   "id": "science.plant-parts",
+   "name": "Parts of a plant",
+   "can": "Point out roots, stem, leaves and flower and what each does",
+   "needs": [
+    "science.notice"
+   ]
+  },
+  {
+   "id": "science.food-chain",
+   "name": "Who eats what",
+   "can": "Build a food chain that starts with a plant",
+   "needs": [
+    "science.living"
+   ]
+  },
+  {
+   "id": "science.sort-rocks",
+   "name": "Sort rocks",
+   "can": "Sort rocks by color, feel, shine or size",
+   "needs": [
+    "science.notice",
+    "think.match-same"
+   ]
+  },
+  {
+   "id": "science.rock-hardness",
+   "name": "Test how hard a rock is",
+   "can": "Put rocks in order of hardness by scratching them",
+   "needs": [
+    "science.sort-rocks",
+    "science.predict"
+   ]
+  },
+  {
+   "id": "science.rock-types",
+   "name": "How rocks form",
+   "can": "Tell how a rock formed from clues you can see",
+   "needs": [
+    "science.rock-hardness",
+    "science.layers"
+   ]
+  },
+  {
+   "id": "science.layers",
+   "name": "Older is deeper",
+   "can": "Say which layer was laid down first",
+   "needs": [
+    "science.sort-rocks"
+   ]
+  },
+  {
+   "id": "science.fossils",
+   "name": "Read a fossil",
+   "can": "Say what a fossil shows about something that once lived",
+   "needs": [
+    "science.layers",
+    "science.animal-parts"
+   ]
+  },
+  {
+   "id": "science.weather",
+   "name": "Record the weather",
+   "can": "Record the weather each day and spot a pattern",
+   "needs": [
+    "science.notice",
+    "math.count-things-5"
+   ]
+  },
+  {
+   "id": "science.states",
+   "name": "Solid, liquid, gas",
+   "can": "Say whether something is a solid, liquid or gas, and change one to another",
+   "needs": [
+    "science.notice"
+   ]
+  },
+  {
+   "id": "science.water-cycle",
+   "name": "Where rain comes from",
+   "can": "Explain how water gets from a puddle to a cloud and back",
+   "needs": [
+    "science.states",
+    "science.weather"
+   ]
+  },
+  {
+   "id": "science.shadows",
+   "name": "Shadows and the sun",
+   "can": "Predict where a shadow will move",
+   "needs": [
+    "science.predict"
+   ]
+  },
+  {
+   "id": "science.push-pull",
+   "name": "Pushes and pulls",
+   "can": "Change how something moves with a push or a pull",
+   "needs": [
+    "science.notice"
+   ]
+  },
+  {
+   "id": "science.predict",
+   "name": "Guess, then test",
+   "can": "Make a prediction and test it",
+   "needs": [
+    "science.notice"
+   ]
+  },
+  {
+   "id": "science.fair-test",
+   "name": "Fair tests",
+   "can": "Change only one thing in a test",
+   "needs": [
+    "science.predict"
+   ]
+  },
+  {
+   "id": "science.plant-needs",
+   "name": "What plants need",
+   "can": "Test what a plant needs to grow",
+   "needs": [
+    "science.plant-parts",
+    "science.fair-test"
+   ]
+  },
+  {
+   "id": "science.record",
+   "name": "Write down results",
+   "can": "Record results in a table or chart",
+   "needs": [
+    "science.predict",
+    "math.measure-units"
+   ]
+  },
+  {
+   "id": "science.explain",
+   "name": "Explain with evidence",
+   "can": "Say what a test showed, and what it didn't",
+   "needs": [
+    "science.fair-test",
+    "science.record"
+   ]
+  }
+ ]
+}

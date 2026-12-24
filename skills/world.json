@@ -114,8 +114,8 @@
    "why": "Sorting, counting and describing what you see.",
    "link": "https://en.wikipedia.org/wiki/Nature_study",
    "needs": [
-    "think.match-same",
-    "math.count-things-20"
+    "science.notice",
+    "think.match-same"
    ]
   },
   {
@@ -125,9 +125,9 @@
    "why": "Its long words are built from parts, and its texts are full of main ideas.",
    "link": "https://en.wikipedia.org/wiki/Biology",
    "needs": [
-    "world.nature",
-    "reading.main-idea",
-    "reading.long-words"
+    "world.zoology",
+    "world.botany",
+    "world.ecology"
    ]
   },
   {
@@ -137,8 +137,7 @@
    "why": "Maps are grids and scales, and places come with things to read.",
    "link": "https://en.wikipedia.org/wiki/Geography",
    "needs": [
-    "math.graph-points",
-    "reading.main-idea"
+    "math.graph-points"
    ]
   },
   {
@@ -149,7 +148,7 @@
    "link": "https://en.wikipedia.org/wiki/Astronomy",
    "needs": [
     "math.big-numbers",
-    "reading.main-idea"
+    "science.shadows"
    ]
   },
   {
@@ -201,7 +200,9 @@
    "link": "https://en.wikipedia.org/wiki/Physics",
    "needs": [
     "world.algebra",
-    "world.geometry"
+    "world.geometry",
+    "science.push-pull",
+    "science.explain"
    ]
   },
   {
@@ -212,7 +213,8 @@
    "link": "https://en.wikipedia.org/wiki/Chemistry",
    "needs": [
     "world.algebra",
-    "reading.long-words"
+    "science.states",
+    "science.explain"
    ]
   },
   {
@@ -292,6 +294,85 @@
    "needs": [
     "music.intervals",
     "math.equal-fractions"
+   ]
+  },
+  {
+   "id": "world.zoology",
+   "name": "Zoology",
+   "can": "Start zoology",
+   "why": "It asks how animals are built, how they live and how they're related.",
+   "link": "https://en.wikipedia.org/wiki/Zoology",
+   "needs": [
+    "science.animal-groups",
+    "science.habitats",
+    "science.life-cycle"
+   ]
+  },
+  {
+   "id": "world.botany",
+   "name": "Botany",
+   "can": "Start botany",
+   "why": "Plants are easy to test: change one thing and watch.",
+   "link": "https://en.wikipedia.org/wiki/Botany",
+   "needs": [
+    "science.plant-needs",
+    "science.life-cycle"
+   ]
+  },
+  {
+   "id": "world.geology",
+   "name": "Geology",
+   "can": "Start geology",
+   "why": "Rocks record what happened to them, and you can test them.",
+   "link": "https://en.wikipedia.org/wiki/Geology",
+   "needs": [
+    "science.rock-types"
+   ]
+  },
+  {
+   "id": "world.paleontology",
+   "name": "Paleontology",
+   "can": "Start paleontology",
+   "why": "It works out past life from fossils and the layers they're in.",
+   "link": "https://en.wikipedia.org/wiki/Paleontology",
+   "needs": [
+    "science.fossils",
+    "science.animal-groups"
+   ]
+  },
+  {
+   "id": "world.meteorology",
+   "name": "Meteorology",
+   "can": "Start meteorology",
+   "why": "A forecast is a prediction that gets tested every day.",
+   "link": "https://en.wikipedia.org/wiki/Meteorology",
+   "needs": [
+    "science.water-cycle",
+    "science.record"
+   ]
+  },
+  {
+   "id": "world.ecology",
+   "name": "Ecology",
+   "can": "Start ecology",
+   "why": "It follows how living things in one place depend on each other.",
+   "link": "https://en.wikipedia.org/wiki/Ecology",
+   "needs": [
+    "science.food-chain",
+    "science.habitats",
+    "science.plant-parts"
+   ]
+  },
+  {
+   "id": "world.oceanography",
+   "name": "Ocean science",
+   "can": "Start ocean science",
+   "why": "The sea is water, weather, rock and life all at once.",
+   "link": "https://en.wikipedia.org/wiki/Oceanography",
+   "needs": [
+    "world.ecology",
+    "science.water-cycle",
+    "science.layers"
    ]
   }
  ]

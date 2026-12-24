@@ -15,7 +15,7 @@ export function horizon(skills, known, { w, h }) {
   const dist = distances(skills, known), max = Math.max(2, ...dist.values());
   const mine = skills.filter((s) => known.has(s.id));
   const core = 48 + 9.5 * Math.sqrt(mine.length);
-  const ring = { ready: core + 82, next: core + 172, near: core + 232, far: core + 330, rim: core + 400 };
+  const ring = { ready: core + 82, next: core + 172, near: core + 232, far: core + 330, rim: Math.max(core + 400, (skills.filter((s) => s.subject === "world").length * (w + 12)) / (Math.PI * 2 * 1.14)) };
   const items = [];
   const kindOf = (s) => (dist.get(s.id) === 0 ? "ready" : s.subject === "world" ? "rim" : dist.get(s.id) === 1 ? "next" : "dot");
 

@@ -203,6 +203,11 @@
    "needs": [
     "reading.fluent",
     "reading.retell"
+   ],
+   "helps": [
+    "world.biology",
+    "world.geography",
+    "world.astronomy"
    ]
   },
   {
@@ -212,6 +217,10 @@
    "standard": "RF.4.3a",
    "needs": [
     "reading.prefix-suffix"
+   ],
+   "helps": [
+    "world.biology",
+    "world.chemistry"
    ]
   },
   {

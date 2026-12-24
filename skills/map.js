@@ -13,7 +13,8 @@ const map = $("map"), panel = $("panel"), scroll = $("scroll"), KEY = "skill-map
 let known = new Set(), picked = null, mode = "needs", view = "child", place = { x: 0, y: 0 };
 try { known = new Set((JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => full.has(id))); } catch { /* start empty */ }
 let active = new Set(SUBJECTS);
-try { const saved = (JSON.parse(localStorage.getItem(KEY + ".subjects")) || []).filter((n) => SUBJECTS.includes(n)); if (saved.length) active = new Set(saved); } catch { /* show all */ }
+// Remember what was hidden, not what was shown, so a new subject always appears.
+try { const off = JSON.parse(localStorage.getItem(KEY + ".hidden")) || [], on = SUBJECTS.filter((n) => !off.includes(n)); if (on.length) active = new Set(on); } catch { /* show all */ }
 
 const bandOf = (s) => runs.get(s.id).length - 1; // how many steps in, never how old
 const edgesAmong = (list) => { const ids = new Set(list.map((s) => s.id)); return list.flatMap((s) => s.needs.filter((n) => ids.has(n)).map((n) => [n, s.id])); };
@@ -27,7 +28,7 @@ function choose(subjects) {
   skills.forEach((s) => longestRun(skills, s.id, runs));
   weight = new Map(skills.map((s) => [s.id, buildsOn(skills, s.id).length]));
   $("names").replaceChildren(...skills.map((s) => el("option", { value: s.name })));
-  try { localStorage.setItem(KEY + ".subjects", JSON.stringify([...active])); } catch { /* not kept */ }
+  try { localStorage.setItem(KEY + ".hidden", JSON.stringify(SUBJECTS.filter((n) => !active.has(n)))); } catch { /* not kept */ }
 }
 function toggle(name) {
   const now = new Set(active);
@@ -50,7 +51,7 @@ const node = (s, x, y, w, h, extra = "") => el("button", {
 /* ---------- everything: grades down the page, a lane for each subject ---------- */
 function drawAll() {
   const W = 88, H = 46, SX = 92, SY = 56, HEAD = 40;
-  const slots = { think: 1, reading: 3, writing: 2, math: 4, music: 3, world: 2 };
+  const slots = { think: 1, reading: 3, writing: 2, math: 4, science: 3, music: 3, world: 2 };
   const lanes = {}, at = new Map(), bands = [];
   let left = 8;
   const shown = SUBJECTS.filter((n) => active.has(n));
@@ -104,10 +105,10 @@ function drawChild() {
   const oval = (o, cls) => svg("ellipse", { cx: x, cy: y, rx: o.rx, ry: o.ry, class: cls });
   const lines = edgesAmong(skills).filter(([a]) => !known.has(a)).map(([a, b]) => { // what's already known needs no line
     const p = at.get(a), q = at.get(b), mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2; // bend a little toward the middle
-    return { a, b, quiet: !(p.kind === "ready" && q.kind === "next"), path: svg("path", { d: `M${p.x} ${p.y}Q${mx + (x - mx) * 0.12} ${my + (y - my) * 0.12} ${q.x} ${q.y}` }) };
+    return { a, b, quiet: !(p.kind === "ready" && q.kind === "next") || Math.hypot((mx - x) / g.core.rx, (my - y) / g.core.ry) < 1.35, path: svg("path", { d: `M${p.x} ${p.y}Q${mx + (x - mx) * 0.12} ${my + (y - my) * 0.12} ${q.x} ${q.y}` }) };
   });
   map.className = "child";
-  const fit = Math.max(innerWidth > 800 ? 0.8 : 0.7, Math.min(1.1, (scroll.clientWidth - 4) / g.width, (scroll.clientHeight - 4) / g.height));
+  const fit = Math.max(innerWidth > 800 ? 0.75 : 0.7, Math.min(1.1, (scroll.clientWidth - 4) / g.width, (scroll.clientHeight - 4) / g.height));
   map.style.cssText = `width:${g.width}px;height:${g.height}px;zoom:${fit}`;
   map.replaceChildren(svg("svg", { width: g.width, height: g.height }, oval(g.reach, "reach"), oval(g.core, "core"), ...lines.map((l) => l.path)),
     el("div", { class: "me", style: `left:${x}px;top:${y}px` }, el("strong", {}, String(known.size ? skills.filter((s) => known.has(s.id)).length : 0)), "can do"),

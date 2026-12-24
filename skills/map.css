@@ -13,7 +13,7 @@ header button,header input{min-height:40px;border:1px solid var(--line);border-r
 .lane h2{position:sticky;top:0;z-index:4;padding:9px 0;text-align:center;text-transform:capitalize;background:#fff}
 .band{position:absolute;left:0;right:0;border-top:1px solid var(--line);padding:5px 0 0 10px;color:var(--dim)}
 .node{position:absolute;transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1.15;padding:3px 5px;border-radius:9px;border:1.5px solid transparent;cursor:pointer;color:var(--ink);overflow-wrap:anywhere}
-.think{background:#e9e3f7}.reading{background:#d9e8fb}.writing{background:#d5efe9}.math{background:#fbe8c6}.music{background:#f9dce2}.world{background:#e3e6ea}a{color:var(--accent)}
+.think{background:#e9e3f7}.reading{background:#d9e8fb}.writing{background:#d5efe9}.math{background:#fbe8c6}.science{background:#dcecc0}.music{background:#f9dce2}.world{background:#e3e6ea}a{color:var(--accent)}
 .body{border:2px solid var(--ink)}.sample{border-radius:6px;padding:0 6px;color:var(--ink)}.gate{padding:10px 12px;border:2px solid var(--ink);border-radius:9px}.node:hover{border-color:var(--dim)}.node.known{background:var(--good);color:#fff}
 .node.picked{background:var(--ink);color:#fff;font-size:15px}
 .node.faint{background:#f3f4f7;color:#7b8492}
@@ -27,7 +27,7 @@ path.via{stroke-dasharray:2 5}
 .child .dot,.child .have{border-radius:50%;font-size:0;padding:0;overflow:visible;filter:saturate(2.2) brightness(.86)}
 .child .dot::after,.child .have::after{content:"";position:absolute;inset:-5px}
 .child .dot:hover,.child .dot:focus-visible,.child .have:hover,.child .have:focus-visible{font-size:12.5px;width:auto!important;height:auto!important;padding:5px 8px;border-radius:9px;z-index:5;white-space:nowrap;filter:none}
-.child .have.known{color:var(--ink)}.child .have.think{background:#e9e3f7}.child .have.reading{background:#d9e8fb}.child .have.writing{background:#d5efe9}.child .have.math{background:#fbe8c6}.child .have.music{background:#f9dce2}.child .have.world{background:#e3e6ea}
+.child .have.known{color:var(--ink)}.child .have.think{background:#e9e3f7}.child .have.reading{background:#d9e8fb}.child .have.writing{background:#d5efe9}.child .have.math{background:#fbe8c6}.child .have.science{background:#dcecc0}.child .have.music{background:#f9dce2}.child .have.world{background:#e3e6ea}
 .child .dot.faint{background:#d9dde4;filter:none}.child .dot.body{border-width:1.5px}
 .child .rim{background:#fff;border-color:#c4cad4}
 .reach{fill:#fff}.core{fill:var(--good)}

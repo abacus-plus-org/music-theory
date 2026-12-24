@@ -265,6 +265,144 @@
     "of": 10
    },
    "ready": true
+  },
+  {
+   "skill": "science.notice",
+   "kind": "together",
+   "do": "Pick up a leaf together. What does it look, feel and smell like?",
+   "look_for": "Tells you two different things about it."
+  },
+  {
+   "skill": "science.living",
+   "kind": "together",
+   "do": "Walk outside. Is the tree alive? The rock? The bird?",
+   "look_for": "Gives a reason, such as it grows or it eats."
+  },
+  {
+   "skill": "science.animal-parts",
+   "kind": "together",
+   "do": "Look at a duck's feet and a cat's claws. What are they for?",
+   "look_for": "Connects the part to something the animal does."
+  },
+  {
+   "skill": "science.animal-groups",
+   "kind": "together",
+   "do": "Shuffle a dozen animal pictures and sort them into groups.",
+   "look_for": "Places ten of twelve and can say why a bat isn't a bird."
+  },
+  {
+   "skill": "science.habitats",
+   "kind": "together",
+   "do": "Why couldn't a polar bear live in a desert?",
+   "look_for": "Names something about its body that fits its home."
+  },
+  {
+   "skill": "science.life-cycle",
+   "kind": "together",
+   "do": "Mix up pictures of an egg, caterpillar, chrysalis and butterfly.",
+   "look_for": "Orders them and says what comes after the butterfly."
+  },
+  {
+   "skill": "science.plant-parts",
+   "kind": "together",
+   "do": "Dig up a weed and look at all of it.",
+   "look_for": "Names each part and one job it does."
+  },
+  {
+   "skill": "science.food-chain",
+   "kind": "together",
+   "do": "Use pictures of grass, a grasshopper, a frog and a hawk.",
+   "look_for": "Orders them and says what happens if the frogs vanish."
+  },
+  {
+   "skill": "science.sort-rocks",
+   "kind": "together",
+   "do": "Collect ten rocks. Sort them one way, then a different way.",
+   "look_for": "Finds two different ways to sort the same rocks."
+  },
+  {
+   "skill": "science.rock-hardness",
+   "kind": "together",
+   "do": "Try a fingernail, then a coin, on each rock.",
+   "look_for": "Orders three rocks and shows the scratch that proves it."
+  },
+  {
+   "skill": "science.rock-types",
+   "kind": "together",
+   "do": "Compare a grainy rock, a bubbly one and a striped one.",
+   "look_for": "Points to a clue such as grains, bubbles or bands."
+  },
+  {
+   "skill": "science.layers",
+   "kind": "together",
+   "do": "Pour sand, soil and gravel into a jar, one at a time.",
+   "look_for": "Points to the bottom layer and explains why it's oldest."
+  },
+  {
+   "skill": "science.fossils",
+   "kind": "together",
+   "do": "Press a shell or leaf into clay and lift it out. What does the print tell you?",
+   "look_for": "Names something the print shows and something it can't."
+  },
+  {
+   "skill": "science.weather",
+   "kind": "together",
+   "do": "Draw sun, cloud or rain on a calendar for two weeks.",
+   "look_for": "Says which happened most, from the chart."
+  },
+  {
+   "skill": "science.states",
+   "kind": "together",
+   "do": "Melt an ice cube in a dish and leave it in the sun.",
+   "look_for": "Says what happened to the ice, then to the water."
+  },
+  {
+   "skill": "science.water-cycle",
+   "kind": "together",
+   "do": "Put a little warm water in a clear bag and tape it to a sunny window.",
+   "look_for": "Uses the drops in the bag to explain rain."
+  },
+  {
+   "skill": "science.shadows",
+   "kind": "together",
+   "do": "Chalk around a shadow in the morning. Where will it be after lunch?",
+   "look_for": "Predicts a direction, then checks it."
+  },
+  {
+   "skill": "science.push-pull",
+   "kind": "together",
+   "do": "Roll a ball. Make it go faster, slower, then turn.",
+   "look_for": "Says what push or pull made each change."
+  },
+  {
+   "skill": "science.predict",
+   "kind": "together",
+   "do": "Will the spoon float? Will the cork? Guess first, then drop them in.",
+   "look_for": "Guesses before testing and says whether it was right."
+  },
+  {
+   "skill": "science.fair-test",
+   "kind": "together",
+   "do": "Race two cars down a ramp. What has to stay the same for it to be fair?",
+   "look_for": "Spots when two things changed at once."
+  },
+  {
+   "skill": "science.plant-needs",
+   "kind": "together",
+   "do": "Grow two of the same seedling, one in light and one in the dark.",
+   "look_for": "Keeps everything else the same and says what the result shows."
+  },
+  {
+   "skill": "science.record",
+   "kind": "together",
+   "do": "Measure how far a toy car rolls, three times.",
+   "look_for": "Has a number for every try, in a table or chart."
+  },
+  {
+   "skill": "science.explain",
+   "kind": "together",
+   "do": "Ask: how do you know? What else could it be?",
+   "look_for": "Points to the results instead of guessing."
   }
  ]
 }
