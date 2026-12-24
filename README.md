@@ -48,6 +48,8 @@ Add one entry to `exercises/index.js`. It lists its levels and returns a questio
 
 `skills/` holds 116 skills, from first words and counting to 5th grade work, plus 27 real subjects they lead to (`world.json`), each with a link to read more, one JSON file per subject, and a page that shows any skill's chain: what it takes, or what it opens. Each skill lists only what must come directly before it in `needs`; the page works out the rest. The subject buttons narrow the map; a chain that runs through a hidden subject stays joined with a dotted line. `node skills/check.mjs` catches loops, broken links and links that are already implied. `standard` names the Common Core standard a skill lines up with. The links are our own draft and need a teacher's review.
 
+**This child** puts what a child can do in the middle and everything else around it: the farther out, the more has to be learned first. **Everything** shows every link, top to bottom. Neither has levels.
+
 There are no ages or grades. A skill opens for one of two reasons:
 
 - `needs`: what a child must already know. This is the only gate for knowledge, however old or young the child is.

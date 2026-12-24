@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Skill map</title>
 <link rel="stylesheet" href="map.css"></head><body>
 <header><button id="all" type="button" hidden>← All skills</button><h1 id="title">Skill map</h1>
-<div id="modes" role="group" aria-label="Show" hidden><button type="button" data-mode="needs">What it takes</button><button type="button" data-mode="leads">What it opens</button></div>
+<div id="views" class="seg" role="group" aria-label="View"><button type="button" data-view="child">This child</button><button type="button" data-view="all">Everything</button></div>
+<div id="modes" class="seg" role="group" aria-label="Show" hidden><button type="button" data-mode="needs">What it takes</button><button type="button" data-mode="leads">What it opens</button></div>
 <input id="find" type="search" list="names" placeholder="Find a skill" aria-label="Find a skill"><datalist id="names"></datalist></header>
 <div id="scroll"><div id="map"></div></div>
 <aside id="panel"></aside>
